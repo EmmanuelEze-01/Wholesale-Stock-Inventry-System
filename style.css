@@ -13818,7 +13818,7 @@ select option {
 }
 
 .nav-link-active {
-  background-color: var(--nav-active-bg);
+  background-color: var(--nav-active-bg) !important;
   color: var(--nav-active-text) !important;
   font-weight: 600;
 }
@@ -13858,6 +13858,14 @@ select option {
 }
 
 .top-content .di {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-direction: row;
+}
+
+.top-content .di div {
   display: flex;
   flex-direction: column;
 }
@@ -14616,7 +14624,7 @@ select option {
   display: grid;
   grid-template-columns: 1fr;
   grid-template-rows: 1fr;
-  padding: 0;
+  padding: 20px;
 }
 
 .orders-content section {
@@ -14775,7 +14783,7 @@ select option {
   cursor: pointer;
 }
 
-.orders-content .tl:hover{
+.orders-content .tl:hover {
   background-color: var(--card-table-inner);
 }
 .orders-content .order-receipt {
@@ -14787,7 +14795,7 @@ select option {
   flex-direction: column;
   color: var(--card-table-text);
   gap: 10px;
-  z-index: 102;
+  z-index: 10;
 }
 
 .orders-content .order-receipt h3 {
@@ -14798,6 +14806,11 @@ select option {
 .order-receipt .oid {
   font-size: 1.3rem;
   font-weight: 700;
+}
+
+.order-receipt .recepit-items h2 {
+  font-size: 15px;
+  color: var(--card-table-muted);
 }
 
 .order-receipt .cus-info-cnt {
@@ -14812,12 +14825,12 @@ select option {
 
 .cus-info-cnt span,
 .recepit-items span:first-child {
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
 }
 
 .recepit-items span:last-child {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 600;
 }
 
@@ -14831,7 +14844,7 @@ select option {
 .order-receipt .recepit-items {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 10px;
   border-bottom: 2px solid var(--card-table-line);
   border-radius: 0;
   padding-bottom: 10px;
@@ -14856,13 +14869,13 @@ select option {
 }
 
 .receipt-total-area h2 {
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 500;
 }
 
 .receipt-total-area span {
-  font-size: 1.2rem;
-  font-weight: 800;
+  font-size: 1.1rem;
+  font-weight: 700;
 }
 
 .order-receipt .dp-act-btns {
@@ -14881,6 +14894,88 @@ select option {
   flex-direction: column;
   gap: 5px;
   cursor: pointer;
+  background-color: transparent;
+  border: 2px solid var(--card-table-line);
+  color: var(--card-table-text);
+  font-size: 14px;
+  font-weight: 600;
+  transition: 0.3s ease-in;
+  border-radius: 5px;
+}
+
+.order-receipt .dp-act-btns button:hover {
+  background: var(--card-table-line);
+}
+
+/* Price  */
+.price-content {
+  display: grid;
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.price-content .tl {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: none;
+}
+
+.price-content .tl span {
+  font-weight: 700;
+}
+
+.price-content .tl div:first-child {
+  display: grid;
+  grid-template-columns: 2fr 1.4fr 1fr 1fr 1.4fr 0.3fr;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.price-content .change-price-cnt {
+  border-radius: 0;
+  background-color: var(--card-table-inner);
+  border-bottom: 2px solid var(--card-table-line);
+  padding: 7px 0;
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  justify-content: space-evenly;
+}
+
+.change-price-cnt input {
+  height: 25px;
+  padding: 5px;
+  background-color: transparent;
+  outline: none;
+  border: 2px solid var(--card-table-line);
+  border-radius: 5px;
+  color: var(--card-table-text);
+}
+
+.change-price-cnt input::placeholder {
+  color: var(--card-table-muted);
+}
+
+.change-price-cnt button {
+  height: 30px;
+  width: 150px;
+  border-radius: 5px;
+  font-weight: 600;
+  background-color: var(--logo-color);
+  /* border: 2px solid var(--card-table-line); */
+  border: none;
+  /* padding: 7px 0; */
+  outline: none;
+  cursor: pointer;
+  color: var(--nav-text);
+}
+
+/* Inventory  */
+.inventory-content {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
 }
 
 /* Manage account  */
@@ -14944,6 +15039,217 @@ select option {
   font-weight: 600;
 }
 
+/* Customers */
+.customers-content {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.customers-content section {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.customers-content section p {
+  color: var(--card-welcome-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.customers-content .customer-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 150px;
+  margin-top: 20px;
+  gap: 20px;
+}
+
+.customer-cards .card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--card-welcome-bg);
+  padding: 10px;
+}
+
+.customer-cards .card span {
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.customer-cards .card:first-child {
+  background-color: var(--tile-orders-bg);
+  color: var(--card-orders-text) !important;
+
+  p {
+    color: inherit;
+  }
+}
+
+.customer-cards .card:nth-child(2) {
+  background: var(--tile-sales-bg);
+  color: var(--tile-sales-text) !important;
+
+  p {
+    color: inherit;
+  }
+}
+
+.customer-cards .card:nth-child(3) {
+  background-color: var(--tile-purchase-bg);
+  color: var(--tile-purchase-text) !important;
+
+  p {
+    color: inherit;
+  }
+}
+
+.customers-content form {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--card-welcome-bg);
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+}
+
+.customers-content form .c-form-row {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  justify-content: space-between;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.customers-content form .c-form-row div {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.customers-content form input {
+  width: 100%;
+  height: 30px;
+  border-radius: 5px;
+  border: none;
+  outline: none;
+  background-color: var(--panel-bg);
+  border: 1px solid var(--card-welcome-line);
+  color: var(--card-welcome-text);
+  padding: 2px 5px;
+}
+
+.customers-content form label {
+  font-size: 13px;
+  color: var(--card-welcome-text);
+  font-weight: 700;
+}
+
+.customers-content form .c-form-c {
+  display: flex;
+  flex-direction: column;
+  margin: 20px 0;
+}
+
+.customers-content form button {
+  width: 130px;
+  height: 35px;
+  border-radius: 5px;
+  margin-left: auto;
+  border: none;
+  outline: none;
+  background-color: var(--logo-color);
+  color: var(--card-welcome-bg);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.customers-content .customers-info-table {
+  margin-top: 20px;
+  display: flex;
+  background-color: var(--card-table-bg);
+  padding: 20px;
+  flex-direction: column;
+}
+
+.customers-info-table h2 {
+  color: var(--card-table-text);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.customers-info-table .cit-header {
+  width: 100%;
+  height: 30px;
+  background-color: var(--card-table-inner);
+  color: var(--card-table-muted);
+  display: flex;
+  border-radius: 10px;
+  padding: 0 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 20px;
+  flex-direction: row;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.customers-info-table .cit-body {
+  display: flex;
+  width: 100%;
+  height: 290px;
+  flex-direction: column;
+  gap: 15px;
+  border-radius: 0;
+  margin-top: 10px;
+  overflow-y: scroll;
+  scrollbar-width: thin;
+  scrollbar-color: var(--logo-color) transparent;
+  padding-right: 10px;
+}
+
+.customers-info-table .cit-body .cit-row {
+  display: flex;
+  width: 100%;
+  flex-direction: row;
+  border-radius: 0;
+  padding: 10px 0;
+  color: var(--card-table-muted);
+  justify-content: space-between;
+  border-bottom: 2px solid var(--card-table-line);
+}
+
+.cit-row div {
+  display: flex;
+  flex-direction: column;
+}
+
+.cit-row .cit-row-l span {
+  font-weight: 700;
+  color: var(--card-table-text);
+}
+
+.cit-row .cit-row-l p {
+  font-weight: 500;
+}
+.cit-row .cit-row-r {
+  justify-content: center;
+}
+.cit-row .cit-row-r span:first-child {
+  color: var(--logo-color);
+  font-weight: 800;
+  font-size: 16px;
+}
+
+.cit-row .cit-row-r span:last-child {
+  font-size: 13px;
+  font-weight: 600;
+}
 /* MAIN-CONTENT */
 
 .footer {

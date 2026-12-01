@@ -13890,6 +13890,7 @@ select option {
   grid-template-rows: repeat(11, 100px);
   background-color: var(--panel-bg);
   border-radius: 20px;
+  position: relative;
   overflow-y: scroll;
   gap: 20px;
   padding: 20px;
@@ -13915,6 +13916,28 @@ select option {
 /* MAIN-CONTENT */
 
 /* DASH OVERVIEW */
+
+/* Sales  button */
+.sales-btn {
+  width: 50px;
+  height: 50px;
+  background: var(--logo-color);
+  color: aliceblue;
+  font-size: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  box-shadow: 4px 6px 10px var(--card-low-stock-muted);
+  position: absolute;
+  right: 6%;
+  color: var(--nav-text);
+  bottom: 12%;
+  position: fixed;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
 .content-container .dash-overview {
   background-color: var(--card-welcome-bg);
   grid-column: 1/5;
@@ -14439,7 +14462,7 @@ select option {
   width: 100%;
   display: grid;
   font-size: 14px;
-  grid-template-columns: 2fr 1.4fr 1fr 1fr 1.4fr 0.3fr;
+  grid-template-columns: 2fr 1.4fr 1fr 1fr 1.4fr 1fr;
   /* border-bottom: 2px solid #5a5b5e; */
   border-radius: 0;
   padding: 10px 0;
@@ -14907,6 +14930,42 @@ select option {
   background: var(--card-table-line);
 }
 
+.shop-info {
+    text-align: center;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-radius: 0 !important;
+    border-bottom: 1px solid var(--card-orders-line) !important;
+}
+
+.shop-info h1 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.shop-info p {
+    font-size: 13px;
+    margin: 4px 0;
+}
+
+/* PDF MODE  */
+.pdf-mode {
+    width: 74mm !important;
+    box-sizing: border-box;
+    padding: 4mm !important;
+    background: #ffffff !important;
+}
+
+.pdf-mode,
+.pdf-mode * {
+    color: #000000 !important;
+}
+
+.pdf-mode .dp-act-btns {
+    display: none !important;
+}
+/* ============================================= */
+
 /* Price  */
 .price-content {
   display: grid;
@@ -15250,6 +15309,207 @@ select option {
   font-size: 13px;
   font-weight: 600;
 }
+
+/* Create order */
+.create-order-content {
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.create-order-content section{
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.create-order-content .generate-order-form{
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--card-drinks-bg);
+  padding: 10px;
+  gap: 20px;
+}
+
+.create-order-content .generate-order-form .cus-pay,
+.create-order-content .generate-order-form .drink-qty,
+.create-order-content .generate-order-form .extra-prc{
+  display: flex;
+  flex-direction: row;
+  width: 100%;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: center;
+
+  div{
+    display: flex;
+    gap: 10px;
+    flex-direction: column !important;
+  }
+}
+
+.create-order-content select,
+.create-order-content input{
+  height: 30px;
+}
+
+.create-order-content .sc-select
+{
+  width: 300px !important;
+}
+
+.extra-input{
+  width: 300px;
+}
+.drnk-select
+{
+  width: 300px !important;
+}
+.extra-prc div{
+  display: flex;
+  flex-direction: column;
+}
+
+.create-order-content .generate-order-form label{
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--card-table-text);
+}
+
+.generate-order-form input{
+  border-radius: 5px;
+  border: 2px solid var(--card-table-line);
+  background: transparent;
+  color: var(--card-table-text);
+  padding: 2px 5px;
+}
+
+.create-order-content .generate-order-form button{
+  height: 30px;
+  width: 100px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--logo-color);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.create-order-content .create-order-checkout{
+  background-color: var(--card-drinks-bg);
+  color: var(--card-drinks-text);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.coc-header{
+  display: flex;
+  align-items: center;
+  border-radius: 10px !important;
+  padding: 10px 5px;
+  background-color: var(--card-drinks-inner);
+  justify-content: space-between;
+
+  span{
+    background-color: var(--accent-1);
+    font-weight: 800;
+    font-size: 13px;
+    border-radius: 999px;
+    padding: 5px;
+    width: fit-content;
+  }
+
+  p{
+    font-weight: 700;
+    font-size: 16px;
+  }
+}
+
+.coc-r{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--card-drinks-inner);
+  padding: 10px;
+  border-radius: 0px !important;
+}
+
+.coc-body{
+  height: 300px;
+  display: flex;
+  overflow-y: scroll;
+  padding-right: 12px;
+  border-radius: 0 !important;
+  scrollbar-width: thin;
+  scrollbar-color: var(--logo-color) transparent;
+  flex-direction: column;
+  gap: 20px;
+  padding: 20px 0;
+}
+
+.coc-r div{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: end;
+  gap: 10px;
+
+  span{
+    font-size: 12px;
+    font-weight: 700;
+    color:var(--card-drinks-muted);
+  }
+
+  .fa-trash{
+    color: var(--accent-1);
+    cursor: pointer;
+
+  }
+
+  .cb{
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+.coc-total-area{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background-color: var(--card-drinks-bg);
+
+  div{
+    display: flex;
+    border-top: 2px solid var(--card-drinks-line);
+    flex-direction: row;
+    padding: 10px;
+    border-radius: 0;
+    justify-content: space-between;
+  }
+
+  button{
+  height: 30px;
+  width: 100px;
+  border: none;
+  border-radius: 5px;
+  background-color: var(--logo-color);
+  font-weight: 700;
+  cursor: pointer;}
+
+  button:first-child{
+    background-color: var(--accent-3);
+  }
+
+  button:nth-child(2){
+    background-color: var(--accent-5);
+  }
+}
+
+
+
 /* MAIN-CONTENT */
 
 .footer {

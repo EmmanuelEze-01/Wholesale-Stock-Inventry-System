@@ -185,7 +185,7 @@ let DrinkData = [
     firstPrice: 16500,
     secondPrice: 16000,
     thridPrice: 15500,
-    amountAvailable: 126,
+    amountAvailable: 20,
   },
   {
     id: "002",
@@ -194,7 +194,7 @@ let DrinkData = [
     firstPrice: 14000,
     secondPrice: 14500,
     thridPrice: 13500,
-    amountAvailable: 98,
+    amountAvailable: 20,
   },
   {
     id: "003",
@@ -203,7 +203,7 @@ let DrinkData = [
     firstPrice: 16000,
     secondPrice: 16500,
     thridPrice: 15900,
-    amountAvailable: 60,
+    amountAvailable: 20,
   },
 ];
 
@@ -302,7 +302,7 @@ showPrices();
 
 function showInventoryItems() {
   const inventoryItemsCnt = document.getElementById("inventory-container");
-  inventoryItemsCnt.innerHTML += DrinkData.map(
+  inventoryItemsCnt.innerHTML = DrinkData.map(
     (dd) =>
       `
     <div class="tl">                                 
@@ -326,16 +326,15 @@ let customersData = [
     CustomerName: "Blake Resort",
     CustomerPhoneNumber: "080XXXXXXXXX",
     CutomerAdress: "1346 Ahmadu Bello Way, Garki 2, Federal Capital Territory",
-    CutomerRevenue: 30000000,
-    CutomerOrder: 35,
+    CutomerRevenue: 0,
+    CutomerOrder: 0,
   },
 ];
 
 function showCustomers() {
   let customerContainer = document.getElementById("customer-table-cnt");
 
-  customerContainer.innerHTML = customersData
-    .map(
+  customerContainer.innerHTML = customersData.map(
       (cus) =>
         `
   <div class="cit-row" >
@@ -345,7 +344,7 @@ function showCustomers() {
                                         <p><i class="fa-solid fa-location-dot"></i> ${cus.CutomerAdress}</p>
                                     </div>
                                     <div class="cit-row-r">
-                                        <span>₦ ${cus.CutomerRevenue}</span>
+                                        <span>₦ ${cus.CutomerRevenue.toLocaleString('en-US')}</span>
                                         <span>${cus.CutomerOrder} Orders</span>
                                     </div>
                                 </div>
@@ -355,6 +354,15 @@ function showCustomers() {
     .join(" ");
 }
 
+function totalCustomers(){
+  let cusLength = customersData.length
+  let cusText = document.getElementById('customer-number-text');
+  cusText.innerText = cusLength;
+}
+
+totalCustomers()
+
+// Add Customers Form
 document.getElementById("customer-content").addEventListener("submit", (e) => {
   if (e.target.id !== "customer-form") return;
 
@@ -380,6 +388,7 @@ document.getElementById("customer-content").addEventListener("submit", (e) => {
   showCustomers();
   COShowCustomers();
   console.log(customersData);
+  totalCustomers()
 });
 
 showCustomers();
@@ -452,7 +461,7 @@ let OrderData = [
     id: "ORD-0000000000001",
     cName: "Blake resort",
     pMethod: "POS",
-    date: "30/12/2026",
+    date: "30-12-2026",
     time: "11:23:17 AM",
     item: [
       {
@@ -676,11 +685,11 @@ function showCurrentOrdersList() {
                                     <div class="coc-r">
                                     <div>
                                         <h4>${co.itemName}</h4>
-                                        <span>${co.qty} x ${co.price}</span>
+                                        <span>${co.qty} x ₦ ${co.price}</span>
                                     </div>
                                     <div>
                                         <i class="fa-solid fa-trash" onclick="removeItemFromCurrentOrdersList('${co.itemID}')"></i>
-                                        <span style="font-weight: 700; font-size: 16px !important ;">₦ ${co.tt()}</span>
+                                        <span style="font-weight: 700; font-size: 16px !important ;">₦ ${co.tt().toLocaleString('en-US')}</span>
                                         <input type="checkbox" class="cb">
                                     </div>
                                 </div>
@@ -696,7 +705,8 @@ function showTotalinCurrentOrders() {
     return sum + p.tt();
   }, 0);
 
-  totalText.textContent = total;
+  let fTotal = total.toLocaleString('en-US')
+  totalText.textContent = `₦ ${fTotal}`;
 }
 
 function cancelCurrentOrder() {
@@ -707,6 +717,11 @@ function cancelCurrentOrder() {
 }
 
 function ConfirmCurrentOrder() {
+  if (!isLoggedin) {
+    alert("Please sign in before confirming an order.");
+    return;
+  }
+
   if (currentOrder.length === 0) {
     alert("Create an order before confirming.");
     return;
@@ -714,6 +729,28 @@ function ConfirmCurrentOrder() {
   
   // Get the newly created order
   const newOrder = currentOrder[0];
+
+  // Check total requested quantities before confirming or changing any data.
+  const requestedQuantities = new Map();
+  for (const item of newOrder.item) {
+    const drink = DrinkData.find((dd) => dd.name === item.itemName);
+    if (!drink) continue;
+
+    const quantity = Number(item.qty);
+    if (!Number.isFinite(quantity) || quantity <= 0) {
+      alert(`Enter a valid quantity for ${item.itemName}.`);
+      return;
+    }
+
+    const totalRequested = (requestedQuantities.get(drink) || 0) + quantity;
+    if (totalRequested > drink.amountAvailable) {
+      alert(
+        `${item.itemName} quantity in stock is less than the order. There are ${drink.amountAvailable} crates left.`,
+      );
+      return;
+    }
+    requestedQuantities.set(drink, totalRequested);
+  }
 
   OrderData.push(currentOrder[0]);
     
@@ -742,6 +779,24 @@ function ConfirmCurrentOrder() {
   dnkqty.value = " ";
   extri.value = " ";
   xtraty.value = " ";
+
+  //Adding the revenue and order to the Customer
+  let cusName = currentOrder[0].cName;
+  let CusData = customersData.find(cd => cd.CustomerName === cusName)
+  CusData.CutomerRevenue += currentOrder[0].item.reduce((sum, t) => sum + t.tt() ,0)
+  CusData.CutomerOrder += 1;
+  showCustomers()
+  console.log(`Customer revenue: ${CusData.CutomerRevenue} Customer Orders${CusData.CutomerOrder}`)
+
+  // removing the Items from the inventory and updating the inventory
+  currentOrder[0].item.forEach(d => {
+    Dnme = DrinkData.find(dd => dd.name === d.itemName)
+    if(!Dnme) return;
+    Dnme.amountAvailable -= d.qty;
+  })
+
+  showInventoryItems()
+  console.log(DrinkData)
 
   currentOrder = [];
   ShowOrdersListinOrdersCnt();
@@ -826,7 +881,7 @@ function  generateReceipt(id, action = null)  {
                                         <span>${oi.itemName}</span>
                                         <h3>Qty: ${oi.qty} x ₦${oi.price}</h3>
                                         </div>
-                                        <span>₦${oi.tt()}</span>
+                                        <span>₦ ${oi.tt().toLocaleString('en-US')}</span>
                                     </li>    
                                   `
                                 ).join("")}
@@ -835,7 +890,7 @@ function  generateReceipt(id, action = null)  {
 
                             <div class="receipt-total-area">
                                 <h2>Total Amount:</h2>
-                                <span>₦ ${ttlAmt}</span>
+                                <span>₦ ${ttlAmt.toLocaleString('en-US')}</span>
                             </div>
 
                             <div class="dp-act-btns">
@@ -870,10 +925,6 @@ function closeGeneratedReceipt() {
   }, 300);
 }
 
-function logCnsle(n) {
-  console.log(`Button ${n} clicked!!`);
-}
-
 function ShowOrdersListinOrdersCnt(){
   let orderListcnt = document.getElementById("order-list-container")
 
@@ -883,13 +934,16 @@ function ShowOrdersListinOrdersCnt(){
                                     <span>${order.id}</span>
                                     <span>${order.cName}</span>
                                     <span>${order.item.reduce((sum, d) => sum + Number(d.qty), 0)}</span>
-                                    <span>${order.item.reduce((sum, c) => sum + c.tt(), 0)}</span>
+                                    <span>₦ ${order.item.reduce((sum, c) => sum + c.tt(), 0).toLocaleString('en-US')}</span>
                                     <span><span class="payment-method">${order.pMethod}</span></span>
                                     <span>${order.time}</span>
                                 </div>
     `
   ).join("");
 }
+// added comma to the orderscnt, add it to the runction below, then in the receipt
+
+
 
 function showOrdersListinDashboardCnt() {
   let orderListCnt = document.getElementById("odlistdasboard");
@@ -900,7 +954,7 @@ function showOrdersListinDashboardCnt() {
                             <span>${order.id}</span>
                             <span>${order.cName}</span>
                             <span>${order.item.reduce((sum, c) => sum + Number(c.qty), 0)}</span>
-                            <span>${order.item.reduce((sum, t) => sum + t.tt(), 0)}</span>
+                            <span>₦ ${order.item.reduce((sum, t) => sum + t.tt(), 0).toLocaleString('en-US')}</span>
                             <span><span class="payment-method">${order.pMethod}</span></span>
                             <span>${order.time}</span>
                         </div>

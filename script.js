@@ -111,7 +111,6 @@ function switchMainContent(link, container) {
   containerToBeOpened.style.display = "grid";
 }
 
-
 // FOR NOW I'VE ADDED TWO FUNCTIONS generateReceipt() AND closeGeneratedReceipt() THE GENERATE RECIPTS FOR NOW JUST POPS UP THE RECEIPT CONTAINER, WHILE THE CLOSE REMVES IT, TMRW I'LL ADD OBJECTS THAT'LL MAKE IT THAT WHICH EVER LIST ON THE ORDERS LIST I CLICK ON, THE RECEPT GENERATED WILL MATCH THE INFO ON THE LIST OUTSIDE, I'VE DONE RESEARCH AND I'LL USE AN OBEJCT, THEN LATER, WHEN I CONNECT IT TO MY BACKEND JUST LIKE THE CHARTS DAATM, I'LL STRUCTURE THE DATA IN THE BACKENED SO IT'LL MATCH IT EXCATLY. I'M USING THE LINK: https://www.google.com/search?q=I+have+an+object%2C+with+multiple+name+and+email%2C+and+I+want+it+ot+be+in+each+list+in+html&sca_esv=9e40641db8ba5a4c&sxsrf=AKL5yDiup8QUYGbdmd3C_D3DKlzr-G7LDg%3A1794865431416&ei=F3n7aqX1GMmbhbIPhO7voAk&biw=1280&bih=585&uact=5&oq=I+have+an+object%2C+with+multiple+name+and+email%2C+and+I+want+it+ot+be+in+each+list+in+html&gs_lp=Egxnd3Mtd2l6LXNlcnAiWEkgaGF2ZSBhbiBvYmplY3QsIHdpdGggbXVsdGlwbGUgbmFtZSBhbmQgZW1haWwsIGFuZCBJIHdhbnQgaXQgb3QgYmUgaW4gZWFjaCBsaXN0IGluIGh0bWxIvosCUPkFWLOHAnAEeACQAQCYAagCoAHWJqoBBDItMjC4AQPIAQD4AQGYAgagAsEEwgIHECMYsAMYJ8ICBBAhGAqYAwCIBgGQBgGSBwU0LjAuMqAHn0KyBwMyLTK4B6wEwgcFMC41LjHIBw-ACAE&sclient=gws-wiz-serp&mstk=AUtExfBIQIog6djC7Kr2CNl1Wcz9I_W3OO_yfvOP18I4--UkfvTgRph7na9UrUkH7uenGqbVPUfzd__grwwrCWdZl7CKWlt1Q2zVc4J559LcknfDplF4GTELOVpYmrbpKWVxvO6AwJvHeLzsYUWYoYJ8ncDlxdJL8WOrm2zDhuzfepBFjJgk3LWHU-tdBWQu4bSVMeHX5MHKO148YlhvepUk9Om6z-h9OM0JfrqUFt2s_h2WjJWqxFn4Iypa7-upPWQiNvfbUg1QLRUXmN74c-ZnvNlO_8ryQrJb2NjURtXp0IBulkI6JA&csuir=1&udm=50&aioh=3&mtid=R3n7auquHueshbIPxavEaQ#aof=1
 //  AS A GUIDE. SEE U TMRW
 
@@ -248,6 +247,13 @@ function showPrices() {
           value="${dd.thridPrice}"
           placeholder="Price Three (₦)"
         >
+        <input 
+          type="number" 
+          id="costprice-${dd.id}"
+          value="${dd.costPrice}"
+          placeholder="Cost Price (₦)"
+          style="color: #000; font-weight: 700;"
+        >
 
         <button onclick="savePrice('${dd.id}')">
           Save Changes
@@ -273,15 +279,18 @@ function savePrice(id) {
   const price1 = Number(document.getElementById(`price1-${id}`).value);
   const price2 = Number(document.getElementById(`price2-${id}`).value);
   const price3 = Number(document.getElementById(`price3-${id}`).value);
+  const costPrice = Number(document.getElementById(`costprice-${id}`).value);
 
   // Validate that all prices are positive, finite numbers.
   if (
     price1 <= 0 ||
     price2 <= 0 ||
     price3 <= 0 ||
+    costPrice <= 0 ||
     !Number.isFinite(price1) ||
     !Number.isFinite(price2) ||
-    !Number.isFinite(price3)
+    !Number.isFinite(price3) ||
+    !Number.isFinite(costPrice)
   ) {
     alert("Please enter valid prices.");
     return;
@@ -291,6 +300,8 @@ function savePrice(id) {
   product.firstPrice = price1;
   product.secondPrice = price2;
   product.thridPrice = price3;
+  product.costPrice = costPrice;
+  console.log(product);
 
   // Refresh the product display
   showPrices();
@@ -334,7 +345,8 @@ let customersData = [
 function showCustomers() {
   let customerContainer = document.getElementById("customer-table-cnt");
 
-  customerContainer.innerHTML = customersData.map(
+  customerContainer.innerHTML = customersData
+    .map(
       (cus) =>
         `
   <div class="cit-row" >
@@ -344,7 +356,7 @@ function showCustomers() {
                                         <p><i class="fa-solid fa-location-dot"></i> ${cus.CutomerAdress}</p>
                                     </div>
                                     <div class="cit-row-r">
-                                        <span>₦ ${cus.CutomerRevenue.toLocaleString('en-US')}</span>
+                                        <span>₦ ${cus.CutomerRevenue.toLocaleString("en-US")}</span>
                                         <span>${cus.CutomerOrder} Orders</span>
                                     </div>
                                 </div>
@@ -354,13 +366,13 @@ function showCustomers() {
     .join(" ");
 }
 
-function totalCustomers(){
-  let cusLength = customersData.length
-  let cusText = document.getElementById('customer-number-text');
+function totalCustomers() {
+  let cusLength = customersData.length;
+  let cusText = document.getElementById("customer-number-text");
   cusText.innerText = cusLength;
 }
 
-totalCustomers()
+totalCustomers();
 
 // Add Customers Form
 document.getElementById("customer-content").addEventListener("submit", (e) => {
@@ -388,7 +400,7 @@ document.getElementById("customer-content").addEventListener("submit", (e) => {
   showCustomers();
   COShowCustomers();
   console.log(customersData);
-  totalCustomers()
+  totalCustomers();
 });
 
 showCustomers();
@@ -419,14 +431,29 @@ function COShowCustomers() {
   );
 }
 
-function COShowDrink() {
-  const selectorElement = document.getElementsByClassName("drnk-select")[0];
+function PURShowDrink() {
+  const selectorElementPurchase = document.getElementById("pur-dnk-sel");
 
-  selectorElement.innerHTML = `
+  selectorElementPurchase.innerHTML = `
+    <option value="">Select Drink</option>
+  `;
+
+  selectorElementPurchase.innerHTML += DrinkData.map(
+    (d) =>
+      `
+    <option value="${d.name}">${d.name}</option>
+    `,
+  );
+}
+
+function COShowDrink() {
+  const selectorElementOrder =
+    document.getElementsByClassName("drnk-select")[0];
+  selectorElementOrder.innerHTML = `
     <option value=""> Select Drink</option>
   `;
 
-  selectorElement.innerHTML += DrinkData.map(
+  selectorElementOrder.innerHTML += DrinkData.map(
     (d) =>
       `
     <option value="${d.id}">${d.name}</option>
@@ -434,15 +461,14 @@ function COShowDrink() {
   );
 }
 
-
-
-COShowDrink(); // Shows the drinks in the create drinks page NOTE: WHEN YOU ADD THE ABILITY FOR THE USER TO ADD DRINKS, ADD THIS FUCNTION IN IT!
+COShowDrink(); // Shows the drinks in the create drinks page NOTE: WHEN YOU ADD THE ABILITY FOR THE USER TO ADD NEW DRINKS, ADD THIS FUCNTION IN IT!
+PURShowDrink(); // Shows the drinks in the create drinks page NOTE: WHEN YOU ADD THE ABILITY FOR THE USER TO ADD NEW DRINKS, ADD THIS FUCNTION IN IT!
 COShowCustomers(); // Shows the Customers in the create order page
 
 function getCurrentDate() {
   const now = new Date();
-  const day = String(now.getDate()).padStart(2, '0');
-  const month = String(now.getMonth() + 1).padStart(2, '0'); // Months are 0-indexed
+  const day = String(now.getDate()).padStart(2, "0");
+  const month = String(now.getMonth() + 1).padStart(2, "0"); // Months are 0-indexed
   const year = now.getFullYear();
 
   return `${day}-${month}-${year}`;
@@ -454,9 +480,8 @@ function getCurrentTime() {
   return now.toLocaleTimeString();
 }
 
-
 //  Order data Array
-let OrderData = [ 
+let OrderData = [
   {
     id: "ORD-0000000000001",
     cName: "Blake resort",
@@ -481,12 +506,12 @@ let OrderData = [
 let currentOrder = [];
 
 let OrdersToday = 0;
-let OrdersThisWeek = 10;
-let OrdersThisMonth = 20;
-let OrdersThisYear = 30;
+let OrdersThisWeek = 0;
+let OrdersThisMonth = 0;
+let OrdersThisYear = 0;
 
-console.log(OrdersToday)
-UpdateOrdersCount()
+console.log(OrdersToday);
+UpdateOrdersCount();
 
 function CreateOrder() {
   let cusSelctor = document.getElementsByClassName("sc-select")[0].value;
@@ -495,16 +520,15 @@ function CreateOrder() {
   let DnkQty = document.getElementsByClassName("dk-qnty")[0].value;
   let DnkPri = document.getElementsByClassName("drnk-prc")[0].value;
 
-  if (!cusSelctor ||
-    !Pmth ||
-    !DnkNme ||
-    !DnkQty || 
-    !DnkPri
-  ) {
-    alert("Fill all inputs before making an order!")
+  if (!cusSelctor || !Pmth || !DnkNme || !DnkQty || !DnkPri) {
+    alert("Fill all inputs before making an order!");
     return;
   }
 
+  if (DnkQty <= 0) {
+    alert("input a valid quantity for the drink!");
+    return;
+  }
 
   // Getting the selected drink name
   let dnFinder = DrinkData.find((d) => d.id === DnkNme);
@@ -549,11 +573,11 @@ function CreateOrder() {
   });
   // clear the drinks quantity input
   let Dty = document.getElementsByClassName("dk-qnty")[0];
-  Dty.value = " "
+  Dty.value = " ";
 
   // enable the extra Item inputs
   let exI = document.getElementsByClassName("extra-input")[0];
-  let Exa = document.getElementsByClassName("extra-input-prc")[0]
+  let Exa = document.getElementsByClassName("extra-input-prc")[0];
   exI.disabled = false;
   Exa.disabled = false;
 
@@ -600,12 +624,10 @@ function addDrinktoCurrentOrder() {
   let DnkQty = document.getElementsByClassName("dk-qnty")[0].value;
   let DnkPri = document.getElementsByClassName("drnk-prc")[0].value;
 
-
-  if(!DnkQty){
-    alert("input a quantity for the drinks!")
+  if (!DnkQty || DnkQty <= 0) {
+    alert("input a valid quantity for the drinks!");
     return;
   }
-
 
   // Generate order item Id
   let oItemId = String(currentOrder[0].item.length + 1).padStart(3, "0");
@@ -613,6 +635,12 @@ function addDrinktoCurrentOrder() {
   // Get the item name
   let ddnt = DrinkData.find((d) => d.id === DnkNme);
   let dnm = ddnt.name;
+
+  let dds = currentOrder[0].item.find((d) => d.itemName === dnm);
+  if (dds) {
+    alert(`You have already selected ${dds.itemName}`);
+    return;
+  }
 
   console.log(oItemId);
   // alert(`Added ${DnkQty} Crates of ${DnkNme} to cart at ${DnkPri} per crate`);
@@ -628,7 +656,7 @@ function addDrinktoCurrentOrder() {
   });
 
   let dty = document.getElementsByClassName("dk-qnty")[0];
-  dty.value = " "
+  dty.value = " ";
   console.log(currentOrder);
   showCurrentOrdersList();
   showTotalinCurrentOrders();
@@ -638,8 +666,8 @@ function addDrinktoCurrentOrder() {
 function addExtratoCurrentOrder() {
   let extraName = document.getElementsByClassName("extra-input")[0].value;
   let ExtraPri = document.getElementsByClassName("extra-input-prc")[0].value;
-  if(!extraName || !ExtraPri){
-    alert("Input a value")
+  if (!extraName || !ExtraPri) {
+    alert("Input a value");
     return;
   }
 
@@ -657,10 +685,10 @@ function addExtratoCurrentOrder() {
   });
 
   console.log(currentOrder);
-   let extri = document.getElementsByClassName("extra-input")[0];
+  let extri = document.getElementsByClassName("extra-input")[0];
   let xtraty = document.getElementsByClassName("extra-input-prc")[0];
-  extri.value = " "
-  xtraty.value =" "
+  extri.value = " ";
+  xtraty.value = " ";
   showCurrentOrdersList();
   showTotalinCurrentOrders();
 }
@@ -689,7 +717,7 @@ function showCurrentOrdersList() {
                                     </div>
                                     <div>
                                         <i class="fa-solid fa-trash" onclick="removeItemFromCurrentOrdersList('${co.itemID}')"></i>
-                                        <span style="font-weight: 700; font-size: 16px !important ;">₦ ${co.tt().toLocaleString('en-US')}</span>
+                                        <span style="font-weight: 700; font-size: 16px !important ;">₦ ${co.tt().toLocaleString("en-US")}</span>
                                         <input type="checkbox" class="cb">
                                     </div>
                                 </div>
@@ -705,7 +733,7 @@ function showTotalinCurrentOrders() {
     return sum + p.tt();
   }, 0);
 
-  let fTotal = total.toLocaleString('en-US')
+  let fTotal = total.toLocaleString("en-US");
   totalText.textContent = `₦ ${fTotal}`;
 }
 
@@ -726,7 +754,7 @@ function ConfirmCurrentOrder() {
     alert("Create an order before confirming.");
     return;
   }
-  
+
   // Get the newly created order
   const newOrder = currentOrder[0];
 
@@ -753,90 +781,109 @@ function ConfirmCurrentOrder() {
   }
 
   OrderData.push(currentOrder[0]);
-    
+
   generateReceipt(newOrder.id, "print");
 
   alert("Sales Made, Thank you!");
   console.log(OrderData);
-  OrdersToday ++;
-  OrdersThisMonth ++;
-  OrdersThisWeek ++;
-  OrdersThisYear ++;
+  OrdersToday++;
+  OrdersThisMonth++;
+  OrdersThisWeek++;
+  OrdersThisYear++;
 
   // Order button
-  let ordBtn = document.getElementById("create-order-btn");  
+  let ordBtn = document.getElementById("create-order-btn");
   ordBtn.disabled = false;
   //Add btns
   let adBTN = document.querySelectorAll(".dBtn");
-  adBTN.forEach(b => {
+  adBTN.forEach((b) => {
     b.disabled = true;
-  })
+  });
   // Drinks and Extra Item Input
   let dnkqty = document.getElementsByClassName("dk-qnty")[0];
   let extri = document.getElementsByClassName("extra-input")[0];
   let xtraty = document.getElementsByClassName("extra-input-prc")[0];
- 
+
   dnkqty.value = " ";
   extri.value = " ";
   xtraty.value = " ";
 
   //Adding the revenue and order to the Customer
   let cusName = currentOrder[0].cName;
-  let CusData = customersData.find(cd => cd.CustomerName === cusName)
-  CusData.CutomerRevenue += currentOrder[0].item.reduce((sum, t) => sum + t.tt() ,0)
+  let CusData = customersData.find((cd) => cd.CustomerName === cusName);
+  CusData.CutomerRevenue += currentOrder[0].item.reduce(
+    (sum, t) => sum + t.tt(),
+    0,
+  );
   CusData.CutomerOrder += 1;
-  showCustomers()
-  console.log(`Customer revenue: ${CusData.CutomerRevenue} Customer Orders${CusData.CutomerOrder}`)
+  showCustomers();
+  console.log(
+    `Customer revenue: ${CusData.CutomerRevenue} Customer Orders${CusData.CutomerOrder}`,
+  );
 
   // removing the Items from the inventory and updating the inventory
-  currentOrder[0].item.forEach(d => {
-    Dnme = DrinkData.find(dd => dd.name === d.itemName)
-    if(!Dnme) return;
+  currentOrder[0].item.forEach((d) => {
+    Dnme = DrinkData.find((dd) => dd.name === d.itemName);
+    if (!Dnme) return;
     Dnme.amountAvailable -= d.qty;
-  })
+  });
 
-  showInventoryItems()
-  console.log(DrinkData)
+  showInventoryItems();
+  console.log(DrinkData);
 
   currentOrder = [];
+  showOrdersListinDashboardCnt();
   ShowOrdersListinOrdersCnt();
-  showOrdersListinDashboardCnt()
   showTotalinCurrentOrders();
   showCurrentOrdersList();
+  updateSalesCrates();
   UpdateOrdersCount();
 }
 
-
 // This unction updates the orders count for ordersToday, OrdersThisMonth, and OrdersThisYear;
-function UpdateOrdersCount(){
-  let OrdersCntTodayText = document.getElementById("ord-cnt-tdd-ord")
-  let OrdersCntMonthText = document.getElementById("ord-cnt-mth-ord")
-  let OrdersCntYearText = document.getElementById("ord-cnt-yr-ord")
-  let DashCntTodayText = document.getElementById("dash-order-ttd-text")
-
+function UpdateOrdersCount() {
+  let OrdersCntTodayText = document.getElementById("ord-cnt-tdd-ord");
+  let OrdersCntMonthText = document.getElementById("ord-cnt-mth-ord");
+  let OrdersCntYearText = document.getElementById("ord-cnt-yr-ord");
+  let DashCntTodayText = document.getElementById("dash-order-ttd-text");
+  let CustomerCntText = document.getElementById("cuscntordtxr");
   OrdersCntTodayText.textContent = OrdersToday;
+  CustomerCntText.textContent = OrdersToday;
   DashCntTodayText.textContent = OrdersThisWeek;
   OrdersCntMonthText.textContent = OrdersThisMonth;
   OrdersCntYearText.textContent = OrdersThisYear;
 }
 
+function updateSalesCrates() {
+  const totalQty = OrderData.reduce((orderAcc, order) => {
+    const itemsInOrder = order.item.reduce((itemAcc, currentItem) => {
+      return itemAcc + Number(currentItem.qty);
+    }, 0);
 
-function  generateReceipt(id, action = null)  {
+    return orderAcc + itemsInOrder;
+  }, 0);
+
+  let totalSalesText = document.getElementById("dashcnttotalsalestext");
+  totalSalesText.textContent = totalQty;
+}
+
+
+updateSalesCrates();
+
+function generateReceipt(id, action = null) {
   const receiptCnt = document.getElementById("overlay");
   receiptCnt.style.display = "flex";
   setTimeout(() => {
     receiptCnt.style.top = 0;
   }, 70);
 
-  let ord = OrderData.find(od => od.id === id)
-  let ttlCrates = ord.item.reduce((sum, p) => 
-     sum + Number(p.qty), 0)
+  let ord = OrderData.find((od) => od.id === id);
+  let ttlCrates = ord.item.reduce((sum, p) => sum + Number(p.qty), 0);
   let ttlAmt = ord.item.reduce((sum, tl) => {
-    return sum + tl.tt()
-  }, 0)
+    return sum + tl.tt();
+  }, 0);
 
-  receiptCnt.innerHTML  = 
-  `
+  receiptCnt.innerHTML = `
   <div class="order-receipt"> 
                             <div class="shop-info">
                               <h1>YOUR SHOP NAME</h1>
@@ -874,23 +921,26 @@ function  generateReceipt(id, action = null)  {
                             
                             <div class="recepit-items">
                                 <h2>Purchased Drinks</h2>
-                                ${ord.item.map(oi => 
-                                  `
+                                ${ord.item
+                                  .map(
+                                    (oi) =>
+                                      `
                                     <li>
                                         <div>
                                         <span>${oi.itemName}</span>
                                         <h3>Qty: ${oi.qty} x ₦${oi.price}</h3>
                                         </div>
-                                        <span>₦ ${oi.tt().toLocaleString('en-US')}</span>
+                                        <span>₦ ${oi.tt().toLocaleString("en-US")}</span>
                                     </li>    
-                                  `
-                                ).join("")}
+                                  `,
+                                  )
+                                  .join("")}
                                                              
                             </div>
 
                             <div class="receipt-total-area">
                                 <h2>Total Amount:</h2>
-                                <span>₦ ${ttlAmt.toLocaleString('en-US')}</span>
+                                <span>₦ ${ttlAmt.toLocaleString("en-US")}</span>
                             </div>
 
                             <div class="dp-act-btns">
@@ -909,12 +959,11 @@ function  generateReceipt(id, action = null)  {
                                 
                             </div>
                         </div>
-  `
+  `;
 
   if (action === "print") {
     receiptPDF("print", id);
-}
-
+  }
 }
 
 function closeGeneratedReceipt() {
@@ -925,168 +974,482 @@ function closeGeneratedReceipt() {
   }, 300);
 }
 
-function ShowOrdersListinOrdersCnt(){
-  let orderListcnt = document.getElementById("order-list-container")
+function ShowOrdersListinOrdersCnt() {
+  let orderListcnt = document.getElementById("order-list-container");
 
-  orderListcnt.innerHTML = OrderData.map(order => 
-    `
+  orderListcnt.innerHTML = OrderData.map(
+    (order) =>
+      `
             <div class="tl" onclick="generateReceipt('${order.id}')">
                                     <span>${order.id}</span>
                                     <span>${order.cName}</span>
                                     <span>${order.item.reduce((sum, d) => sum + Number(d.qty), 0)}</span>
-                                    <span>₦ ${order.item.reduce((sum, c) => sum + c.tt(), 0).toLocaleString('en-US')}</span>
+                                    <span>₦ ${order.item.reduce((sum, c) => sum + c.tt(), 0).toLocaleString("en-US")}</span>
                                     <span><span class="payment-method">${order.pMethod}</span></span>
                                     <span>${order.time}</span>
                                 </div>
-    `
+    `,
   ).join("");
 }
 // added comma to the orderscnt, add it to the runction below, then in the receipt
 
-
-
 function showOrdersListinDashboardCnt() {
   let orderListCnt = document.getElementById("odlistdasboard");
 
-  orderListCnt.innerHTML = OrderData.map(order => 
-    `
+  orderListCnt.innerHTML = OrderData.map(
+    (order) =>
+      `
        <div class="tl">
                             <span>${order.id}</span>
                             <span>${order.cName}</span>
                             <span>${order.item.reduce((sum, c) => sum + Number(c.qty), 0)}</span>
-                            <span>₦ ${order.item.reduce((sum, t) => sum + t.tt(), 0).toLocaleString('en-US')}</span>
+                            <span>₦ ${order.item.reduce((sum, t) => sum + t.tt(), 0).toLocaleString("en-US")}</span>
                             <span><span class="payment-method">${order.pMethod}</span></span>
                             <span>${order.time}</span>
                         </div>
-    `).join("")
+    `,
+  ).join("");
 }
 
 ShowOrdersListinOrdersCnt();
-showOrdersListinDashboardCnt()
-
-
-
-
+showOrdersListinDashboardCnt();
 
 async function receiptPDF(action, id) {
-    const receipt = document.querySelector(".order-receipt");
+  const receipt = document.querySelector(".order-receipt");
 
-    if (!receipt) {
-        console.error("Receipt element not found.");
-        return;
+  if (!receipt) {
+    console.error("Receipt element not found.");
+    return;
+  }
+
+  let printWindow = null;
+
+  // Open print tab immediately to avoid popup blocking.
+  if (action === "print") {
+    printWindow = window.open("", "_blank");
+
+    if (!printWindow) {
+      alert("Please allow pop-ups in your browser.");
+      return;
     }
 
-    let printWindow = null;
-
-    // Open print tab immediately to avoid popup blocking.
-    if (action === "print") {
-        printWindow = window.open("", "_blank");
-
-        if (!printWindow) {
-            alert("Please allow pop-ups in your browser.");
-            return;
-        }
-
-        printWindow.document.write(`
+    printWindow.document.write(`
             <html>
                 <head><title>Preparing Receipt</title></head>
                 <body>Preparing your receipt...</body>
             </html>
         `);
 
-        printWindow.document.close();
+    printWindow.document.close();
+  }
+
+  try {
+    if (typeof html2pdf === "undefined") {
+      throw new Error("html2pdf.js is not loaded. Check your CDN.");
     }
 
-    try {
-        if (typeof html2pdf === "undefined") {
-            throw new Error("html2pdf.js is not loaded. Check your CDN.");
-        }
+    // Apply PDF-only styling.
+    receipt.classList.add("pdf-mode");
 
-        // Apply PDF-only styling.
-        receipt.classList.add("pdf-mode");
+    // Create the PDF worker.
+    const worker = html2pdf()
+      .set({
+        margin: 0,
 
-        // Create the PDF worker.
-        const worker = html2pdf().set({
-            margin: 0,
+        html2canvas: {
+          scale: 3,
+          useCORS: true,
+          backgroundColor: "#ffffff",
+        },
 
-            html2canvas: {
-                scale: 3,
-                useCORS: true,
-                backgroundColor: "#ffffff"
-            },
+        image: {
+          type: "jpeg",
+          quality: 0.98,
+        },
 
-            image: {
-                type: "jpeg",
-                quality: 0.98
-            },
+        jsPDF: {
+          unit: "mm",
+          orientation: "portrait",
+          format: [80, 200],
+        },
 
-            jsPDF: {
-                unit: "mm",
-                orientation: "portrait",
-                format: [80, 200]
-            },
+        pagebreak: {
+          mode: [],
+        },
+      })
+      .from(receipt);
 
-            pagebreak: {
-                mode: []
-            }
-        }).from(receipt);
+    // Capture the complete receipt.
+    const canvas = await worker.toCanvas().get("canvas");
 
-        // Capture the complete receipt.
-        const canvas = await worker.toCanvas().get("canvas");
+    // Calculate the required receipt height.
+    const pageWidth = 80;
+    const margin = 3;
+    const contentWidth = pageWidth - margin * 2;
 
-        // Calculate the required receipt height.
-        const pageWidth = 80;
-        const margin = 3;
-        const contentWidth = pageWidth - (margin * 2);
+    const contentHeight = (canvas.height * contentWidth) / canvas.width;
 
-        const contentHeight =
-            (canvas.height * contentWidth) / canvas.width;
+    const pageHeight = contentHeight + margin * 2;
 
-        const pageHeight = contentHeight + (margin * 2);
+    // Update PDF dimensions to fit the entire receipt.
+    worker.set({
+      margin: 0,
 
-        // Update PDF dimensions to fit the entire receipt.
-        worker.set({
-            margin: 0,
+      jsPDF: {
+        unit: "mm",
+        orientation: "portrait",
+        format: [pageWidth, pageHeight],
+      },
+    });
 
-            jsPDF: {
-                unit: "mm",
-                orientation: "portrait",
-                format: [pageWidth, pageHeight]
-            }
-        });
+    // Generate the PDF.
+    const pdf = await worker.toPdf().get("pdf");
 
-        // Generate the PDF.
-        const pdf = await worker.toPdf().get("pdf");
-
-        // Download.
-        if (action === "download") {
-            pdf.save(`Order-${id}.pdf`);
-        }
-
-        // Print.
-        else if (action === "print") {
-            pdf.autoPrint();
-
-            const pdfBlob = pdf.output("blob");
-            const pdfURL = URL.createObjectURL(pdfBlob);
-
-            printWindow.location.href = pdfURL;
-        }
-
-    } catch (error) {
-        console.error("PDF generation error:", error);
-
-        if (printWindow && !printWindow.closed) {
-            printWindow.close();
-        }
-
-        alert("Unable to generate receipt. Check the browser console.");
-
-    } finally {
-        // Restore original website styling.
-        receipt.classList.remove("pdf-mode");
+    // Download.
+    if (action === "download") {
+      pdf.save(`Order-${id}.pdf`);
     }
+
+    // Print.
+    else if (action === "print") {
+      pdf.autoPrint();
+
+      const pdfBlob = pdf.output("blob");
+      const pdfURL = URL.createObjectURL(pdfBlob);
+
+      printWindow.location.href = pdfURL;
+    }
+  } catch (error) {
+    console.error("PDF generation error:", error);
+
+    if (printWindow && !printWindow.closed) {
+      printWindow.close();
+    }
+
+    alert("Unable to generate receipt. Check the browser console.");
+  } finally {
+    // Restore original website styling.
+    receipt.classList.remove("pdf-mode");
+  }
 }
+
+// =================PURCHASE==========================
+
+let PurchaseData = [
+  {
+    id: "PUR-0000000000000001",
+    distributorName: "Chidi Ndupu",
+    date: "02-12-2026",
+    time: "01:41:00 PM",
+    item: [
+      {
+        itemID: "001",
+        itemName: "Heineken 60cl",
+        amt: 30,
+      },
+      {
+        itemID: "002",
+        itemName: "Legend",
+        amt: 20,
+      },
+    ],
+  },
+];
+
+let currentPurchaseOrder = [];
+
+function createPurchase() {
+  let disName = document.getElementById("disName").value;
+  let drink = document.getElementById("pur-dnk-sel").value;
+  let drinkQuantity = document.getElementById("pur-dk-qty").value;
+
+  if (!disName || !drink || !drinkQuantity) {
+    alert("Fill all fields!");
+    return;
+  }
+
+  if (drinkQuantity <= 0) {
+    alert(`${drinkQuantity} is not a valid number!`);
+    return;
+  }
+
+  //Generating ID
+  let pID = "PUR-" + String(PurchaseData.length + 1).padStart(13, "0");
+
+  currentPurchaseOrder.push({
+    id: pID,
+    distributorName: disName,
+    date: getCurrentDate(),
+    time: getCurrentTime(),
+    item: [
+      {
+        itemID: "001",
+        itemName: drink,
+        amt: drinkQuantity,
+      },
+    ],
+  });
+
+  let addItemsbtn = document.getElementsByClassName("pdqbtn")[0];
+  addItemsbtn.disabled = false;
+  let disNameInput = document.getElementById("disName");
+  disNameInput.disabled = true;
+  let createPurchaseBtn = document.getElementById("pur-order-btn");
+  createPurchaseBtn.disabled = true;
+  let drinkQty = document.getElementById("pur-dk-qty");
+  drinkQty.value = " ";
+  let distributorNameText = document.getElementById("DisNameText");
+  let purchaseIDText = document.getElementById("DisOrderIDText");
+  distributorNameText.textContent = disName;
+  purchaseIDText.textContent = pID;
+  let confirmPurchaseBtn = document.getElementById("cpbtn");
+  confirmPurchaseBtn.disabled = false;
+  showCurrentPurchase();
+  showTotalPurchaseAMT();
+}
+
+function additemtoCurrentPurchase() {
+  let drink = document.getElementById("pur-dnk-sel").value;
+  let drinkQuantity = document.getElementById("pur-dk-qty").value;
+  //Generate ID
+  let PID = String(currentPurchaseOrder[0].item.length + 1).padStart(3, "0");
+
+  if (!drink || !drinkQuantity) {
+    alert("Fill all fields!!");
+    return;
+  }
+
+  let drinkI = currentPurchaseOrder[0].item.find((i) => i.itemName === drink);
+
+  if (drinkI) {
+    alert(`You have selected ${drink} already.`);
+    return;
+  }
+
+  if (drinkQuantity <= 0) {
+    alert(`${drinkQuantity} is not a valid number!`);
+    return;
+  }
+
+  currentPurchaseOrder[0].item.push({
+    itemID: PID,
+    itemName: drink,
+    amt: drinkQuantity,
+  });
+
+  showTotalPurchaseAMT();
+  showCurrentPurchase();
+}
+
+function deleteItemFromCurrentPurchase(id) {
+  currentPurchaseOrder[0].item = currentPurchaseOrder[0].item.filter((p) => {
+    return p.itemID !== id;
+  });
+
+  showCurrentPurchase();
+  showTotalPurchaseAMT();
+}
+
+function showCurrentPurchase() {
+  const listContainer = document.getElementById("currentPurcaseList");
+  let items =
+    currentPurchaseOrder.length > 0 ? currentPurchaseOrder[0].item : [];
+
+  listContainer.innerHTML = items
+    .map(
+      (pur) =>
+        `
+       <div class="coc-r">
+                                    <div>
+                                        <h4>${pur.itemName}</h4>
+                                    </div>
+                                    <div>
+                                        <i class="fa-solid fa-trash" onclick="deleteItemFromCurrentPurchase('${pur.itemID}')"></i>
+                                        <span style="font-weight: 700; font-size: 16px !important ;">${pur.amt} Crates</span>
+                                    </div>
+                                </div>
+  `,
+    )
+    .join("");
+}
+
+function showTotalPurchaseAMT() {
+  let ttlText = document.getElementById("ttl-crt-amt");
+  let items =
+    currentPurchaseOrder.length > 0 ? currentPurchaseOrder[0].item : [];
+  ttlText.textContent = `${items.reduce((sum, i) => sum + Number(i.amt), 0)} Crates`;
+}
+
+function PurchaseList() {
+  let PurchaseListCnt = document.getElementById("purchase-list-container");
+
+  PurchaseListCnt.innerHTML = PurchaseData.map(
+    (pd) =>
+      `
+            <div class="tl" onclick="generatePurReceipt('${pd.id}')" style="grid-template-columns: 2fr 1.5fr 1fr 1fr;">
+                                    <span>${pd.id}</span>
+                                    <span>${pd.distributorName}</span>
+                                    <span>${pd.item.reduce((sum, i) => sum + Number(i.amt), 0)}</span>
+                                    <span>${pd.time}</span>
+                                </div>
+    `,
+  ).join("");
+}
+
+function cancelPurchase() {
+  currentPurchaseOrder = [];
+  showTotalPurchaseAMT();
+  showCurrentPurchase();
+  hidePurchaseForm();
+  PurchaseList();
+  window.location.reload();
+}
+
+function confirmPurchase() {
+  let disName = document.getElementById("disName");
+  let drinkQuantity = document.getElementById("pur-dk-qty");
+  let createPurBtn = document.getElementById("pur-order-btn");
+  let addBtn = document.getElementsByClassName("pdqbtn")[0];
+  let disNameInput = document.getElementById("disName");
+  disName.value = " ";
+  drinkQuantity.value = " ";
+  createPurBtn.disabled = false;
+  addBtn.disabled = true;
+  disNameInput.disabled = false;
+
+  currentPurchaseOrder[0].item.forEach((i) => {
+    let Dname = DrinkData.find((dd) => dd.name == i.itemName);
+    Dname.amountAvailable += Number(i.amt);
+  });
+  showInventoryItems();
+
+  alert("Items added to Inventory!");
+
+  PurchaseData.push(currentPurchaseOrder[0]);
+  currentPurchaseOrder = [];
+  updatePurchasedCrates()
+  showTotalPurchaseAMT();
+  showCurrentPurchase();
+  hidePurchaseForm();
+  PurchaseList();
+}
+
+function generatePurReceipt(id) {
+  const PurchasereceiptCnt = document.getElementById("pur-overlay");
+  PurchasereceiptCnt.style.display = "flex";
+  setTimeout(() => {
+    PurchasereceiptCnt.style.top = 0;
+  }, 300);
+
+  let pur = PurchaseData.find((od) => od.id === id);
+
+  PurchasereceiptCnt.innerHTML = `
+      <div class="pur-receipt"> 
+                           
+
+                            <div class="dis-info-cnt">
+                                <div>
+                                    <h3>Purchase ID:</h3>
+                                    <span class="oid">${pur.id}</span>
+                                </div>
+                                <div>
+                                    <h3>Distributor name:</h3>
+                                    <span>${pur.distributorName}</span>
+                                </div>
+                                <div>
+                                    <h3>Crates Total:</h3>
+                                    <span><b>${pur.item.reduce((sum, i) => sum + Number(i.amt), 0)}</b> Crates<span>
+                                </div>
+                                
+                                <div>
+                                    <h3>Purchase time:</h3>
+                                    <span>${pur.time}, ${pur.date}</span>
+                                </div>
+                                
+                            </div>
+                            
+                            <div class="recepit-items">
+                            <h2>Purchased Drinks</h2>
+                            ${pur.item
+                              .map(
+                                (pi) =>
+                                  `
+                                <li>
+                                        <div>
+                                        <span>${pi.itemName}</span>
+                                        </div>
+                                        <span>${pi.amt} Crates</span>
+                                    </li>
+                                `,
+                              )
+                              .join("")}
+                            </div>
+
+                            <div class="pur-act-btns" style="margin-top: 10px;">
+                                <button  onclick="closeGeneratedPurReceipt()">
+                                    <i class="fa-solid fa-xmark"></i>
+                                    <span>Close</span>
+                                </button>
+                                
+                            </div>
+                        </div>  
+  `;
+}
+
+function closeGeneratedPurReceipt() {
+  const receiptCnt = document.getElementById("pur-overlay");
+  receiptCnt.style.top = "-100%";
+  setTimeout(() => {
+    receiptCnt.style.display = "none";
+  }, 300);
+}
+
+function showPurchaseFrom() {
+  let purchaseFrom = document.getElementsByClassName(
+    "generate-purchase-form",
+  )[0];
+  let purchaseCheckoutCnt = document.getElementById("pur-checkout-cnt");
+  let makePurBtn = document.getElementById("mp-btn");
+  purchaseFrom.style.display = "flex";
+  purchaseCheckoutCnt.style.display = "flex";
+  makePurBtn.style.display = "none";
+}
+
+function hidePurchaseForm() {
+  let purchaseFrom = document.getElementsByClassName(
+    "generate-purchase-form",
+  )[0];
+  let purchaseCheckoutCnt = document.getElementById("pur-checkout-cnt");
+  let makePurBtn = document.getElementById("mp-btn");
+  purchaseFrom.style.display = "none";
+  purchaseCheckoutCnt.style.display = "none";
+  makePurBtn.style.display = "flex";
+}
+
+
+function updatePurchasedCrates() {
+  const totalQty = PurchaseData.reduce((orderAcc, order) => {
+    const itemsInOrder = order.item.reduce((itemAcc, currentItem) => {
+      return itemAcc + Number(currentItem.amt);
+    }, 0);
+
+    return orderAcc + itemsInOrder;
+  }, 0);
+
+  let totalpurchaseText = document.getElementById("dashcnttotalpurchasetext");
+  totalpurchaseText.textContent = totalQty;
+}
+
+updatePurchasedCrates()
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1149,6 +1512,7 @@ const Crcnt = document.getElementById("customer-content");
 const ctcntInnerHtml = Crcnt.innerHTML;
 const purCntInnerHtml = purCnt.innerHTML;
 const finCntInnerHtml = finCnt.innerHTML;
+
 function UsernamendRole() {
   if (isLoggedin) {
     usernametext.textContent = UserData.name;
@@ -1156,6 +1520,9 @@ function UsernamendRole() {
     purCnt.innerHTML = purCntInnerHtml;
     finCnt.innerHTML = finCntInnerHtml;
     Crcnt.innerHTML = ctcntInnerHtml;
+    PURShowDrink(); //This code shows the drinks in the purchase section after logging in to prevent an error
+    showCurrentPurchase(); //This code shows the current purchase items in the purchase section, to prevent an error.
+    PurchaseList(); //Also this code
   } else {
     usernametext.textContent = "Guest";
     usernameRole.textContent = "guest";

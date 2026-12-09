@@ -55,16 +55,19 @@ increaseNavbarWidth();
 navbar.addEventListener("mouseenter", increaseNavbarWidth);
 navbar.addEventListener("mouseleave", decreaseNavbarWidth);
 
-const now = new Date();
+function displayDateinDashboard(){
+  const now = new Date();
 
-const dayName = now.toLocaleDateString("en-US", { weekday: "short" });
-const daynum = now.getDate();
-const monthName = now.toLocaleDateString("en-US", { month: "long" });
-const year = now.getFullYear();
+  const dayName = now.toLocaleDateString("en-US", { weekday: "short" });
+  const daynum = now.getDate();
+  const monthName = now.toLocaleDateString("en-US", { month: "long" });
+  const year = now.getFullYear();
 
-let dateDisplay = document.getElementById("dateDisplay");
-todayDateText = `${dayName}, ${daynum} ${monthName} ${year}`;
-dateDisplay.textContent = todayDateText;
+  let dateDisplay = document.getElementById("dateDisplay");
+  todayDateText = `${dayName}, ${daynum} ${monthName} ${year}`;
+  dateDisplay.textContent = todayDateText;
+}
+displayDateinDashboard()
 
 // this javascript file contains the code for the navbar hover effect
 // that makes it increase the width by 250px from 50px.
@@ -103,7 +106,10 @@ function switchMainContent(link, container) {
     containerName.textContent = "Manage Account";
   } else if (link == ".customer-link") {
     containerName.textContent = "Customers";
-  } else {
+  }else if (link == ".note-link") {
+    containerName.textContent = "Notes";
+  } 
+  else {
     containerName.textContent = "Create Order";
   }
 
@@ -205,6 +211,73 @@ let DrinkData = [
     amountAvailable: 20,
   },
 ];
+
+function showAddDrinkForm() {
+  let drinkForm = document.getElementById("add-new-drink-form");
+  drinkForm.style.display = "flex";
+  let btn = document.getElementById("shdfrm");
+  btn.style.display = "none";
+}
+
+function AddDrinks() {
+  let drinkname = document.getElementById("add-drink-drink-name-input").value;
+  let drinkAmt = document.getElementById("add-drink-drink-amt-input").value;
+  let drinkCp = document.getElementById("add-drink-drink-cp-input").value;
+  let drinkSpO = document.getElementById("add-drink-drink-sp-one-input").value;
+  let drinkSpT = document.getElementById("add-drink-drink-sp-two-input").value;
+  let drinkSpTt = document.getElementById(
+    "add-drink-drink-sp-three-input",
+  ).value;
+  let id = String(DrinkData.length + 1).padStart(3, "0");
+
+  if (
+    !drinkname ||
+    !drinkAmt ||
+    !drinkCp ||
+    !drinkCp ||
+    !drinkSpO ||
+    !drinkSpT ||
+    !drinkSpTt
+  ) {
+    alert("fill all fields!");
+    return;
+  }
+
+  DrinkData.push({
+    id: id,
+    name: drinkname,
+    costPrice: drinkCp,
+    firstPrice: drinkSpO,
+    secondPrice: drinkSpT,
+    thridPrice: drinkSpTt,
+    amountAvailable: drinkAmt,
+  });
+
+  showPrices();
+  showInventoryItems();
+  PURShowDrink();
+  COShowDrink();
+  CheckLowStock();
+  CheckDrinks();
+
+  let drinknamei = document.getElementById("add-drink-drink-name-input");
+  let drinkAmti = document.getElementById("add-drink-drink-amt-input");
+  let drinkCpi = document.getElementById("add-drink-drink-cp-input");
+  let drinkSpOi = document.getElementById("add-drink-drink-sp-one-input");
+  let drinkSpTi = document.getElementById("add-drink-drink-sp-two-input");
+  let drinkSpTti = document.getElementById("add-drink-drink-sp-three-input");
+  drinknamei.value = "";
+  drinkAmti.value = "";
+  drinkCpi.value = "";
+  drinkSpOi.value = "";
+  drinkSpTi.value = "";
+  drinkSpTti.value = "";
+  let drinkForm = document.getElementById("add-new-drink-form");
+  drinkForm.style.display = "none";
+  let btn = document.getElementById("shdfrm");
+  btn.style.display = "inline-block";
+  alert("Drink Added");
+}
 
 function showPrices() {
   // Find the HTML element that will contain the price table.
@@ -505,13 +578,63 @@ let OrderData = [
 // current Order, this s the array that contains the customer name, order id and items that we're currently wokring on in teh make sales page, once were through adn click on the confirm btn it pushes the valuse to orderData, and empties the array.
 let currentOrder = [];
 
-let OrdersToday = 0;
-let OrdersThisWeek = 0;
-let OrdersThisMonth = 0;
-let OrdersThisYear = 0;
+let OrdersCount = {
+  today: [0],
+  thisMonth: [0],
+  thisWeek: [0],
+  thisyear: [0],
+  yesterday: [0],
+  lastWeek: [0],
+  lastMonth: [0],
+  lastYear: [0]
+}
 
-console.log(OrdersToday);
-UpdateOrdersCount();
+let SalesCount = {
+  today: [0],
+  thisMonth: [0],
+  thisWeek: [0],
+  thisyear: [0],
+  yesterday: [0],
+  lastWeek: [0],
+  lastMonth: [0],
+  lastYear: [0]
+}
+
+let PurchasesCount = {
+  today: [0],
+  thisMonth: [0],
+  thisWeek: [0],
+  thisyear: [0],
+  yesterday: [0],
+  lastWeek: [0],
+  lastMonth: [0],
+  lastYear: [0]
+}
+
+let RevenueCount = {
+  today: [0],
+  thisMonth: [0],
+  thisWeek: [0],
+  thisyear: [0],
+  yesterday: [0],
+  lastWeek: [0],
+  lastMonth: [0],
+  lastYear: [0]
+}
+
+let ProfitCount = {
+  today: [0],
+  thisMonth: [0],
+  thisWeek: [0],
+  thisyear: [0],
+  yesterday: [0],
+  lastWeek: [0],
+  lastMonth: [0],
+  lastYear: [0]
+}
+
+
+
 
 function CreateOrder() {
   let cusSelctor = document.getElementsByClassName("sc-select")[0].value;
@@ -786,10 +909,22 @@ function ConfirmCurrentOrder() {
 
   alert("Sales Made, Thank you!");
   console.log(OrderData);
-  OrdersToday++;
-  OrdersThisMonth++;
-  OrdersThisWeek++;
-  OrdersThisYear++;
+
+  let totalSalesCrate = currentOrder[0].item.reduce(
+    (sum, c) => sum + Number(c.qty),0
+  )
+  
+  //Update ordersNum
+  OrdersCount.today[0]++;
+  OrdersCount.thisWeek[0]++;
+  OrdersCount.thisMonth[0]++;
+  OrdersCount.thisyear[0]++;
+
+  //Update SalesNum
+  SalesCount.today[0]+= totalSalesCrate;
+  SalesCount.thisWeek[0]+= totalSalesCrate;
+  SalesCount.thisMonth[0]+= totalSalesCrate;
+  SalesCount.thisyear[0]+= totalSalesCrate;
 
   // Order button
   let ordBtn = document.getElementById("create-order-btn");
@@ -828,6 +963,40 @@ function ConfirmCurrentOrder() {
     Dnme.amountAvailable -= d.qty;
   });
 
+  let totalOrdersAmt = currentOrder[0].item.reduce(
+    (sum, t) => sum + t.tt(),
+  0,)
+
+  //Update RevenueNum
+  RevenueCount.today[0]+= totalOrdersAmt;
+  RevenueCount.thisWeek[0]+= totalOrdersAmt;
+  RevenueCount.thisMonth[0]+= totalOrdersAmt;
+  RevenueCount.thisyear[0]+= totalOrdersAmt;
+
+  const Dprofit = currentOrder[0].item.reduce((totalProfit, item) => {
+    const drink = DrinkData.find((d) => d.name === item.itemName);
+    if (!drink) return totalProfit;
+
+    const itemProfit =
+      (Number(item.price) - Number(drink.costPrice)) * Number(item.qty);
+    return totalProfit + itemProfit;
+  }, 0);
+
+  //Update ProfitNum
+  ProfitCount.today[0]+= Dprofit;
+  ProfitCount.thisWeek[0]+= Dprofit;
+  ProfitCount.thisMonth[0]+= Dprofit;
+  ProfitCount.thisyear[0]+= Dprofit;
+  console.log(ProfitCount)
+// NOW ADD A FUNCTION JUST LIKE UPDATEORDERSCOUNT OR UPDATESALES COUNT, SO YOU'LL DISPLAY THE PROFIT IN THE FINANCES SECTION.
+
+  console.log(`Total profit for this order: ₦${Dprofit.toLocaleString("en-US")}`);
+
+
+  console.log(`Total crate(s) sold: ${totalSalesCrate}`)
+  updateRevenueChart(totalOrdersAmt) 
+  updateSalesChart(totalSalesCrate)
+  updateOrdersChart(1)
   showInventoryItems();
   console.log(DrinkData);
 
@@ -838,35 +1007,149 @@ function ConfirmCurrentOrder() {
   showCurrentOrdersList();
   updateSalesCrates();
   UpdateOrdersCount();
+  totalEarning();
+  UpdateProfits()
+  CheckLowStock();
+  CheckDrinks();
 }
+showOrdersListinDashboardCnt();
 
-// This unction updates the orders count for ordersToday, OrdersThisMonth, and OrdersThisYear;
+// This function updates the orders count for ordersToday, OrdersThisMonth, and OrdersThisYear;
 function UpdateOrdersCount() {
+  let OrdToday = OrdersCount.today[0];
+  let OrdThisWeek = OrdersCount.thisWeek[0];
+  let OrdThisMonth = OrdersCount.thisMonth[0];
+  let OrdThisYear = OrdersCount.thisyear[0];
+  let OrdYesterday = OrdersCount.yesterday[0]
+  let OrdLastWeek = OrdersCount.lastWeek[0]
+  let OrdLastMonth = OrdersCount.lastMonth[0]
+  let OrdLastYear = OrdersCount.lastYear[0]
+
   let OrdersCntTodayText = document.getElementById("ord-cnt-tdd-ord");
   let OrdersCntMonthText = document.getElementById("ord-cnt-mth-ord");
   let OrdersCntYearText = document.getElementById("ord-cnt-yr-ord");
   let DashCntTodayText = document.getElementById("dash-order-ttd-text");
   let CustomerCntText = document.getElementById("cuscntordtxr");
-  OrdersCntTodayText.textContent = OrdersToday;
-  CustomerCntText.textContent = OrdersToday;
-  DashCntTodayText.textContent = OrdersThisWeek;
-  OrdersCntMonthText.textContent = OrdersThisMonth;
-  OrdersCntYearText.textContent = OrdersThisYear;
+  let finThisWeek = document.getElementById("fin-ord-twk");
+  let finLastWeek = document.getElementById("fin-ord-lwk");
+  let finThisMonth = document.getElementById("fin-ord-tmth");
+  let finLastMonth = document.getElementById("fin-ord-lmth");
+  let finThisYear = document.getElementById("fin-ord-tyr");
+  let finLastYear = document.getElementById("fin-ord-lyr");
+  OrdersCntTodayText.textContent = OrdToday;
+  CustomerCntText.textContent = OrdToday;
+  DashCntTodayText.textContent = OrdThisWeek;
+  OrdersCntMonthText.textContent = OrdThisMonth;
+  OrdersCntYearText.textContent = OrdThisYear;
+  finThisWeek.textContent = OrdThisWeek;
+  finThisMonth.textContent = OrdThisMonth;
+  finThisYear.textContent = OrdThisYear;
+
+  finLastWeek.textContent = OrdLastWeek;
+  finLastMonth.textContent = OrdLastMonth;
+  finLastYear.textContent = OrdLastYear;
 }
+
+UpdateOrdersCount();
+
+
+
+function totalEarning() {
+  let revToday = RevenueCount.today[0];
+  let revYesterday = RevenueCount.yesterday[0];
+  let revThisWeek = RevenueCount.thisWeek[0];
+  let revThisMonth = RevenueCount.thisMonth[0];
+  let revThisYear = RevenueCount.thisyear[0];
+  let revLastWeek = RevenueCount.lastWeek[0];
+  let revLastMonth = RevenueCount.lastMonth[0];
+  let revLastYear = RevenueCount.lastYear[0];
+  
+  let rvToday = document.getElementById("rev-rev-ttd");
+  let rvYesterday = document.getElementById("rev-rev-yst");
+  let rvThisWeek = document.getElementById("rev-rev-twk");
+  let rvLastWeek = document.getElementById("rev-rev-lwk");
+  let rvThisMonth = document.getElementById("rev-rev-tmth");
+  let rvLastMonth = document.getElementById("rev-rev-lmth");
+  let rvThisYear = document.getElementById("rev-rev-tyr");
+  let rvLastYear = document.getElementById("rev-rev-lyr");
+  let totalEarningText = document.getElementById("revText");
+
+  totalEarningText.textContent = `₦ ${revThisWeek.toLocaleString("en-US")}`;
+  
+
+  rvToday.textContent = `₦ ${revToday.toLocaleString("en-US")}`
+  rvThisWeek.textContent = `₦ ${revThisWeek.toLocaleString("en-US")}`
+  rvThisMonth.textContent = `₦ ${revThisMonth.toLocaleString("en-US")}`
+  rvThisYear.textContent = `₦ ${revThisYear.toLocaleString("en-US")}`
+  
+  rvYesterday.textContent = `₦ ${revYesterday.toLocaleString("en-US")}`
+  rvLastWeek.textContent = `₦ ${revLastWeek.toLocaleString("en-US")}`
+  rvLastMonth.textContent = `₦ ${revLastMonth.toLocaleString("en-US")}`
+  rvLastYear.textContent = `₦ ${revLastYear.toLocaleString("en-US")}`  
+}
+
+function UpdateProfits() {
+  let profitsToday = ProfitCount.today[0];
+  let profitsYesterday = ProfitCount.yesterday[0];
+  let profitsThisWeek = ProfitCount.thisWeek[0];
+  let profitsThisMonth = ProfitCount.thisMonth[0];
+  let profitsThisYear = ProfitCount.thisyear[0];
+  let profitsLastWeek = ProfitCount.lastWeek[0];
+  let profitsLastMonth = ProfitCount.lastMonth[0];
+  let profitsLastYear = ProfitCount.lastYear[0];
+  
+  let prfToday = document.getElementById("prf-prf-ttd");
+  let prfYesterday = document.getElementById("prf-prf-yst");
+  let prfThisWeek = document.getElementById("prf-prf-twk");
+  let prfLastWeek = document.getElementById("prf-prf-lwk");
+  let prfThisMonth = document.getElementById("prf-prf-tmth");
+  let prfLastMonth = document.getElementById("prf-prf-lmth");
+  let prfThisYear = document.getElementById("prf-prf-tyr");
+  let prfLastYear = document.getElementById("prf-prf-lyr");  
+
+
+  prfToday.textContent = `₦ ${profitsToday.toLocaleString("en-US")}`
+  prfThisWeek.textContent = `₦ ${profitsThisWeek.toLocaleString("en-US")}`
+  prfThisMonth.textContent = `₦ ${profitsThisMonth.toLocaleString("en-US")}`
+  prfThisYear.textContent = `₦ ${profitsThisYear.toLocaleString("en-US")}`
+  
+  prfYesterday.textContent = `₦ ${profitsYesterday.toLocaleString("en-US")}`
+  prfLastWeek.textContent = `₦ ${profitsLastWeek.toLocaleString("en-US")}`
+  prfLastMonth.textContent = `₦ ${profitsLastMonth.toLocaleString("en-US")}`
+  prfLastYear.textContent = `₦ ${profitsLastYear.toLocaleString("en-US")}`  
+}
+
+UpdateProfits()
+totalEarning();
 
 function updateSalesCrates() {
-  const totalQty = OrderData.reduce((orderAcc, order) => {
-    const itemsInOrder = order.item.reduce((itemAcc, currentItem) => {
-      return itemAcc + Number(currentItem.qty);
-    }, 0);
+  let slToday = SalesCount.today[0];
+  let slYesterday = SalesCount.yesterday[0];
+  let slThisWeek = SalesCount.thisWeek[0];
+  let slThisMonth = SalesCount.thisMonth[0];
+  let slThisYear = SalesCount.thisyear[0];
+  let slLastWeek = SalesCount.lastWeek[0];
+  let slLastMonth = SalesCount.lastMonth[0];
+  let slLastYear = SalesCount.lastYear[0];
+  
 
-    return orderAcc + itemsInOrder;
-  }, 0);
-
+  let finThisWeek = document.getElementById("fin-sl-twk");
+  let finLastWeek = document.getElementById("fin-sl-lwk");
+  let finThisMonth = document.getElementById("fin-sl-tmth");
+  let finLastMonth = document.getElementById("fin-sl-lmth");
+  let finThisYear = document.getElementById("fin-sl-tyr");
+  let finLastYear = document.getElementById("fin-sl-lyr");
   let totalSalesText = document.getElementById("dashcnttotalsalestext");
-  totalSalesText.textContent = totalQty;
-}
+  totalSalesText.textContent = slThisWeek;
 
+  finThisWeek.textContent = `${slThisWeek} Crates`
+  finThisMonth.textContent = `${slThisMonth} Crates`
+  finThisYear.textContent = `${slThisYear} Crates`
+
+  finLastWeek.textContent = `${slLastWeek} Crates`
+  finLastMonth.textContent = `${slLastMonth} Crates`
+  finLastYear.textContent = `${slLastYear} Crates`
+}
 
 updateSalesCrates();
 
@@ -1024,7 +1307,7 @@ async function receiptPDF(action, id) {
 
   let printWindow = null;
 
-  // Open print tab immediately to avoid popup blocking.
+  // Open the print tab immediately to avoid popup blocking.
   if (action === "print") {
     printWindow = window.open("", "_blank");
 
@@ -1045,26 +1328,52 @@ async function receiptPDF(action, id) {
 
   try {
     if (typeof html2pdf === "undefined") {
-      throw new Error("html2pdf.js is not loaded. Check your CDN.");
+      throw new Error("html2pdf.js is not loaded.");
     }
 
     // Apply PDF-only styling.
     receipt.classList.add("pdf-mode");
 
-    // Create the PDF worker.
+    // Wait for fonts to finish loading.
+    if (document.fonts) {
+      await document.fonts.ready;
+    }
+
+    // Wait for images inside the receipt, if any.
+    const images = Array.from(receipt.querySelectorAll("img"));
+
+    await Promise.all(
+      images.map((img) => {
+        if (img.complete) return Promise.resolve();
+
+        return new Promise((resolve) => {
+          img.onload = resolve;
+          img.onerror = resolve;
+        });
+      }),
+    );
+
+    // Allow the browser to finish rendering the receipt.
+    await new Promise((resolve) => {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(resolve);
+      });
+    });
+
+    // Capture the receipt.
     const worker = html2pdf()
       .set({
         margin: 0,
 
         html2canvas: {
-          scale: 3,
+          scale: 1.5,
           useCORS: true,
           backgroundColor: "#ffffff",
         },
 
         image: {
           type: "jpeg",
-          quality: 0.98,
+          quality: 0.9,
         },
 
         jsPDF: {
@@ -1079,10 +1388,9 @@ async function receiptPDF(action, id) {
       })
       .from(receipt);
 
-    // Capture the complete receipt.
     const canvas = await worker.toCanvas().get("canvas");
 
-    // Calculate the required receipt height.
+    // Calculate the actual receipt height.
     const pageWidth = 80;
     const margin = 3;
     const contentWidth = pageWidth - margin * 2;
@@ -1091,7 +1399,7 @@ async function receiptPDF(action, id) {
 
     const pageHeight = contentHeight + margin * 2;
 
-    // Update PDF dimensions to fit the entire receipt.
+    // Set the PDF to one continuous page.
     worker.set({
       margin: 0,
 
@@ -1102,7 +1410,6 @@ async function receiptPDF(action, id) {
       },
     });
 
-    // Generate the PDF.
     const pdf = await worker.toPdf().get("pdf");
 
     // Download.
@@ -1128,7 +1435,7 @@ async function receiptPDF(action, id) {
 
     alert("Unable to generate receipt. Check the browser console.");
   } finally {
-    // Restore original website styling.
+    // Restore the original website styling.
     receipt.classList.remove("pdf-mode");
   }
 }
@@ -1237,6 +1544,8 @@ function additemtoCurrentPurchase() {
     amt: drinkQuantity,
   });
 
+  let drinkQutity = document.getElementById("pur-dk-qty");
+  drinkQuantity.value = " ";
   showTotalPurchaseAMT();
   showCurrentPurchase();
 }
@@ -1317,21 +1626,34 @@ function confirmPurchase() {
   addBtn.disabled = true;
   disNameInput.disabled = false;
 
+  //Adding drinks to the inventory
   currentPurchaseOrder[0].item.forEach((i) => {
     let Dname = DrinkData.find((dd) => dd.name == i.itemName);
     Dname.amountAvailable += Number(i.amt);
   });
-  showInventoryItems();
 
+  //Getting the total Crates
+  let ttlPurchase = currentPurchaseOrder[0].item.reduce((sum, i) => sum + Number(i.amt), 0)
+  
+  //Update SalesNum
+  PurchasesCount.today[0]+= ttlPurchase;
+  PurchasesCount.thisWeek[0]+= ttlPurchase;
+  PurchasesCount.thisMonth[0]+= ttlPurchase;
+  PurchasesCount.thisyear[0]+= ttlPurchase;
+  updatePurchasedCrates();
+
+  
+  showInventoryItems();
   alert("Items added to Inventory!");
 
   PurchaseData.push(currentPurchaseOrder[0]);
   currentPurchaseOrder = [];
-  updatePurchasedCrates()
   showTotalPurchaseAMT();
   showCurrentPurchase();
   hidePurchaseForm();
   PurchaseList();
+  CheckLowStock();
+  CheckDrinks();
 }
 
 function generatePurReceipt(id) {
@@ -1426,21 +1748,738 @@ function hidePurchaseForm() {
   makePurBtn.style.display = "flex";
 }
 
-
 function updatePurchasedCrates() {
-  const totalQty = PurchaseData.reduce((orderAcc, order) => {
-    const itemsInOrder = order.item.reduce((itemAcc, currentItem) => {
-      return itemAcc + Number(currentItem.amt);
-    }, 0);
+  let PurToday = PurchasesCount.today[0];
+  let PurYesterday = PurchasesCount.yesterday[0];
+  let PurThisWeek = PurchasesCount.thisWeek[0];
+  let PurThisMonth = PurchasesCount.thisMonth[0];
+  let PurThisYear = PurchasesCount.thisyear[0];
+  let PurLastWeek = PurchasesCount.lastWeek[0];
+  let PurLastMonth = PurchasesCount.lastMonth[0];
+  let PurLastYear = PurchasesCount.lastYear[0];
+  
 
-    return orderAcc + itemsInOrder;
-  }, 0);
-
+  let finThisWeek = document.getElementById("fin-pur-twk");
+  let finLastWeek = document.getElementById("fin-pur-lwk");
+  let finThisMonth = document.getElementById("fin-pur-tmth");
+  let finLastMonth = document.getElementById("fin-pur-lmth");
+  let finThisYear = document.getElementById("fin-pur-tyr");
+  let finLastYear = document.getElementById("fin-pur-lyr");
   let totalpurchaseText = document.getElementById("dashcnttotalpurchasetext");
-  totalpurchaseText.textContent = totalQty;
+  totalpurchaseText.textContent = PurThisWeek;
+  
+  finThisWeek.textContent = `${PurThisWeek} Crates`
+  finThisMonth.textContent = `${PurThisMonth} Crates`
+  finThisYear.textContent = `${PurThisYear} Crates`
+
+  finLastWeek.textContent = `${PurLastWeek} Crates`
+  finLastMonth.textContent = `${PurLastMonth} Crates`
+  finLastYear.textContent = `${PurLastYear} Crates`
 }
 
-updatePurchasedCrates()
+updatePurchasedCrates();
+
+// ========================Low Stocks functionality in the dashboard===========================
+let lowDrinks = [];
+function CheckLowStock() {
+  lowDrinks = [];
+  DrinkData.forEach((e) => {
+    if (e.amountAvailable <= 10) {
+      lowDrinks.push({ Drinkname: e.name, amt: e.amountAvailable });
+    }
+  });
+
+  lowDrinks.forEach((ld) => {
+    if (ld.amt <= 5) {
+      ld.bcolor = "--tag-out-bg";
+      ld.tcolor = "--tag-out-text";
+    } else {
+      ld.bcolor = "--tag-low-stock-bg";
+      ld.tcolor = "--tag-low-stock-text";
+    }
+  });
+
+  console.log(lowDrinks);
+  // return lowDrinks; // Added return in case you use this data in your UI
+  showLowStock();
+}
+
+function showLowStock() {
+  let lowStockcnt = document.getElementById("low-stock-card");
+  if (lowDrinks.length === 0) {
+    lowStockcnt.innerHTML = `<p>All drinks are high!</p>`;
+  } else {
+    lowStockcnt.innerHTML = lowDrinks
+      .map(
+        (s) =>
+          `
+          <div class="ls-card-cnt">
+                                <span>${s.Drinkname}</span>
+                                <span style="background-color: var(${s.bcolor}); color: var(${s.tcolor});">${s.amt} Crates</span>
+                        </div>
+  `,
+      )
+      .join("");
+  }
+}
+
+CheckLowStock();
+
+//===============Drinks Availability===========================
+let highDrinksamt = 0;
+let lowDrinksamt = 0;
+let OutDrinksamt = 0;
+
+function CheckDrinks() {
+  highDrinksamt = 0;
+  lowDrinksamt = 0;
+  OutDrinksamt = 0;
+
+  DrinkData.forEach((d) => {
+    if (d.amountAvailable > 10) {
+      highDrinksamt++;
+    } else if (d.amountAvailable <= 10 && d.amountAvailable > 5) {
+      lowDrinksamt++;
+    } else if (d.amountAvailable <= 5) {
+      OutDrinksamt++;
+    }
+  });
+
+  console.log(`High:${highDrinksamt} Low:${lowDrinksamt} Out:${OutDrinksamt}`);
+  drinksChart.data.datasets[0].data = [
+    highDrinksamt,
+    lowDrinksamt,
+    OutDrinksamt,
+  ];
+  drinksChart.update();
+
+  let totalDrinks = DrinkData.length;
+  document.getElementById("totaldrinksText").textContent = totalDrinks;
+}
+
+const bodyStyles = getComputedStyle(document.body);
+const highColor = bodyStyles.getPropertyValue("--status-high").trim();
+const lowColor = bodyStyles.getPropertyValue("--status-low").trim();
+const outColor = bodyStyles.getPropertyValue("--status-out").trim();
+const drinksChart = new Chart(document.getElementById("drinksChart"), {
+  type: "doughnut",
+  data: {
+    datasets: [
+      {
+        data: [highDrinksamt, lowDrinksamt, OutDrinksamt],
+        backgroundColor: [highColor, lowColor, outColor],
+        borderWidth: 0,
+        spacing: 0,
+      },
+    ],
+    labels: ["High", "Low", "Out"],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    cutout: "58%",
+    plugins: {
+      legend: {
+        align: "center",
+        position: "bottom",
+        labels: { padding: 15, usePointStyle: true, pointStyle: "rectRounded" },
+      },
+    },
+  },
+});
+
+CheckDrinks();
+
+// =================Revenue chart===================
+let RevenueChartData = {
+  week: {
+    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    thisWeek: [20, 40, 20, 70, 80, 20, 10],  
+    lastWeek: [10, 20, 10, 20, 10, 20, 10],
+  },
+};
+
+const Cn = getComputedStyle(document.body);
+const colr = (n) => Cn.getPropertyValue("--" + n).trim();
+
+const revenueChart = new Chart(document.getElementById("revenueChart"), {
+  type: "line",
+  data: {
+    labels: RevenueChartData.week.labels,
+    datasets: [
+      {
+        label: "This week",
+        data: RevenueChartData.week.thisWeek,
+        borderColor: colr("chart-revenue-line-1"),
+        tension: 0.45,
+        pointRadius: 0,
+        borderWidth: 3,
+      },
+      {
+        label: "Last week",
+        data: RevenueChartData.week.lastWeek,
+        borderColor: colr("chart-revenue-line-2"),
+        tension: 0.45,
+        pointRadius: 0,
+        borderWidth: 3,
+      },
+    ],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: "index", intersect: false },
+    scales: {
+      x: {
+        grid: { display: false },
+        border: { display: false },
+        ticks: { display: true, color: colr("card-revenue-muted"), padding: 10 },
+      },
+      y: {
+        grid: { color: colr("card-revenue-line") },
+        border: { display: false },
+        ticks: {display: true,color: colr("card-revenue-muted"),padding: 10,callback: function (value) {return "₦" + value.toLocaleString(); }},
+      },
+    },
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: function (context) {
+            return `${context.dataset.label}: ₦${context.parsed.y.toLocaleString()}`;
+          },
+        },
+      },
+      legend: {
+        align: "center",
+        position: "bottom",
+        labels: { usePointStyle: true, pointStyle: "line", padding: 10 },
+      },
+    },
+  },
+});
+
+
+// this function adds the purchase you've made to the purchase for that day
+function updateRevenueChart(amount) {
+  // Get today's day
+  const today = new Date().getDay();
+
+  // Convert JavaScript's day number to your chart's index
+  const dayIndex = today === 0 ? 6 : today - 1;
+
+  // Add the sales amount to today's revenue
+  RevenueChartData.week.thisWeek[dayIndex] += Number(amount);
+  revenueChart.update()
+}
+
+
+// this function resets the data for this week to zero and for last week to this week
+// When you create a function that happens every week add this function!!! 
+// IMPORTANT!!! 
+function resetWeeklyRevenue() {
+  RevenueChartData.week.lastWeek = [...RevenueChartData.week.thisWeek];
+  RevenueChartData.week.thisWeek = [0, 0, 0, 0, 0, 0, 0];
+  revenueChart.data.datasets[0].data = RevenueChartData.week.thisWeek;
+  revenueChart.data.datasets[1].data = RevenueChartData.week.lastWeek;
+  revenueChart.update();
+
+  return RevenueChartData.week.thisWeek
+}
+
+
+// ========================================================================================
+
+
+// --------------------------Sales chart---------------------------------------------------
+let SalesChartData = {
+  week: {
+    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    thisWeek: [2, 1, 4, 3, 2.5, 2, 1],  
+    lastWeek: [1, 3, 1, 2, 1, 2, 1],
+  },
+};
+
+const SalesChart = new Chart(document.getElementById("salesChart"), {
+  type: "line",
+  data: {
+    labels: SalesChartData.week.labels,   
+    datasets: [
+      {
+        label: "This week",
+        data: SalesChartData.week.thisWeek,
+        borderColor: colr("chart-revenue-line-1"),
+        tension: 0.5,
+        pointRadius: 0,
+        borderWidth: 3,
+      },
+      {
+        label: "Last week",
+        data: SalesChartData.week.lastWeek,
+        borderColor: colr("chart-revenue-line-2"),
+        tension: 0.45,
+        pointRadius: 0,
+        borderWidth: 3,
+      },
+    ],
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    interaction: { mode: "index", intersect: false },
+    scales: {
+      x: {
+        grid: { display: false },
+        border: { display: false },
+        ticks: { display: false },
+      },
+      y: {
+        grid: { color: colr("card-revenue-line") },
+        border: { display: false },
+        ticks: {display: true,color: colr("card-revenue-muted"),padding: 10,callback: function (value) {return value + " Cts" }},
+      },
+    },
+    plugins: {
+      tooltip: {
+        callbacks: {
+          label: function (context) {
+            return `${context.dataset.label}: ${context.parsed.y + " Crates"}`;
+          },
+        },
+      },
+      legend: {
+        align: "center",
+        position: "bottom",
+        labels: { usePointStyle: true, pointStyle: "dash", padding: 10 },
+      },
+    },
+  },
+});
+
+
+function updateSalesChart(amount) {
+  // Get today's day
+  const today = new Date().getDay();
+
+  // Convert JavaScript's day number to your chart's index
+  const dayIndex = today === 0 ? 6 : today - 1;
+
+  // Add the sales amount to today's revenue
+  SalesChartData.week.thisWeek[dayIndex] += Number(amount);
+  SalesChart.update();
+}
+
+
+function resetWeeklySales() {
+  SalesChartData.week.lastWeek = [...SalesChartData.week.thisWeek];
+  SalesChartData.week.thisWeek = [0, 0, 0, 0, 0, 0, 0];
+  SalesChart.data.datasets[0].data = SalesChartData.week.thisWeek;
+  SalesChart.data.datasets[1].data = SalesChartData.week.lastWeek;
+  SalesChart.update();
+
+  return SalesChartData.week.thisWeek
+}
+
+// ========================================================================================
+
+// ----------------------Orders Chart------------------------------------------------------
+let OrdersChartData = {
+  week: {
+    labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+    thisWeek: [10, 5, 3, 2, 0, 0, 0,]
+  },
+};
+
+const ordersPageChart = new Chart(
+  document.getElementById("orders-page-chart"),
+  {
+    type: "line",
+    data: {
+      labels: OrdersChartData.week.labels,
+      datasets: [
+        {
+          label: "This week",
+          data: OrdersChartData.week.thisWeek,
+          borderColor: colr("chart-revenue-line-1"),
+          tension: 0.45,
+          pointRadius: 0,
+          borderWidth: 3,
+        },
+      ],
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      interaction: { mode: "index", intersect: false },
+      scales: {
+        x: {
+          grid: { display: false },
+          border: { display: false },
+          ticks: { display: true, color: colr("card-orders-text"), padding: 10 },
+        },
+        y: {
+          grid: { color: colr("card-revenue-line") },
+          border: { display: true, color: colr("card-revenue-line")},
+          ticks: { display: false},
+        },
+      },
+      plugins: {
+        tooltip: {
+          callbacks: {
+            label: (c) => c.raw + " Orders",
+          },
+        },
+        legend: {
+           labels: { usePointStyle: true, pointStyle: "line", padding: 10, color: colr("card-orders-text")},
+        },
+      },
+    },
+  },
+);
+
+
+function updateOrdersChart(amount) {
+  // Get today's day
+  const today = new Date().getDay();
+
+  // Convert JavaScript's day number to your chart's index
+  const dayIndex = today === 0 ? 6 : today - 1;
+
+  // Add the sales amount to today's revenue
+  OrdersChartData.week.thisWeek[dayIndex] += Number(amount);
+  ordersPageChart.update();
+}
+
+
+function resetWeeklyOrders() {
+  OrdersChartData.week.thisWeek = [0, 0, 0, 0, 0, 0, 0];
+  ordersPageChart.data.datasets[0].data = OrdersChartData.week.thisWeek;
+  ordersPageChart.update();
+
+  return OrdersChartData.week.thisWeek
+}
+
+
+// ========================================================================================
+
+// -------------------Notes------------------------------------------
+let notes = [
+  {
+    id: "note-0001",
+    message: "I was just thinking about you the other day and realized it has been way too long since we last properly caught up. Life seems to move at double speed lately, and between work, daily routines, and everything else going on, weeks can easily slip by before we even notice. I wanted to drop a quick note just to say hello and see how you have been doing. On my end, things have been busy in a good way. I have been trying to find a better balance between staying on top of my responsibilities and making time to actually relax and recharge. Lately, I have been getting back into a few old hobbies and trying to spend a bit more time outdoors whenever the weather cooperates. It has definitely helped keep things feeling fresh and grounded",
+    timeInfo: "30-12-2026, 11:23:17"
+  },
+  {
+    id: "note-0002",
+    message: "More importantly, I would love to hear what is new in your world. How have things been going with your family, your projects, and everything else you have been working toward? If your schedule is not completely packed over the next couple of weeks, we should definitely plan a time to grab coffee, share a meal, or just hop on a long phone call to catch up properly. No rush at all—just reply whenever you find a quiet moment in your day.",
+    timeInfo: "30-12-2026, 11:23:17"
+  },
+  {
+    id: "note-0003",
+    message: "Over the past week, our team has finalized the initial planning stages and mapped out the key milestones we need to hit before the end of the quarter. Everything is moving along smoothly, and we are excited about the direction things are taking. However, before we move into the next phase of development, we want to make sure our timeline aligns with your priorities and that we have not overlooked any critical details on your end.",
+    timeInfo: "30-12-2026, 11:23:17"
+  },
+  {
+    id: "note-0004",
+    message: "Whenever you have a free moment, could you take a look at the latest outline I sent over earlier? We would really value your perspective on the proposed schedule and any adjustments you think might help streamline the workflow. If it is easier to talk things through live, I am completely open to jumping on a quick fifteen-minute call later this week. Just let me know what times work best for your calendar, and I will gladly send over an invite.",
+    timeInfo: "30-12-2026, 11:23:17"
+  },
+]
+
+
+function showNoteinNotesCnt(){
+  let notesCnt = document.getElementById("cnt-nts")
+
+  notesCnt.innerHTML = notes.map((n) => 
+  `
+  <div class="notes-content-cnt">
+                        <div class="ni">
+                            <p>${n.message}</p>
+                        </div>
+                        <div class="n-btns-cnt">
+                            <i class="fa-solid fa-trash" onclick="deleteNote('${n.id}')"></i>
+                            <span>${n.timeInfo}</span>
+                        </div>
+                    </div>
+  `).join("")
+}
+
+function addNewNote(){
+  let messageInput = document.getElementById("add-note-ta").value
+  let id = "note-" +String(notes.length).padStart(4, 0)
+  const now = new Date();
+  const pad = (num) => String(num).padStart(2, '0');
+  const currentTime = `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()}, ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
+
+
+  if(!messageInput){
+    alert("fill all fields!")
+    return;
+  }
+
+  notes.push({
+    id: id,
+    message: messageInput,
+    timeInfo: currentTime
+  })
+
+  let mInput = document.getElementById("add-note-ta")
+  mInput.value = " ";
+
+  showNoteinDashboardCnt()
+  showNoteinNotesCnt()
+}
+
+function cancelNote(){
+  let mInput = document.getElementById("add-note-ta")
+  mInput.value = " ";
+
+}
+
+function showNoteinDashboardCnt() {
+  let notesCnt = document.getElementById("notes-container")
+
+  notesCnt.innerHTML = notes.map((n) => 
+  `
+          <div class="notes-list">
+                            <span>${n.timeInfo}</span>
+                            <p>${n.message}</p>
+                        </div>
+  `).join("")
+}
+
+  showNoteinNotesCnt()
+  showNoteinDashboardCnt()
+
+function deleteNote(id){
+  notes = notes.filter((n) => {
+    return n.id !== id
+  });
+
+  showNoteinNotesCnt()
+  showNoteinDashboardCnt()
+}
+//==================================================================
+
+
+// THIS IS THE CHECK NEW WEEK FUNCTION, THAT RUNS ONCE EVERY WEEK
+// ONCE YOU ADD EBRYTING THAT NEEDS TO BE ADDED, REMOVE THIS LINE 
+// Checks if a new week has started and resets the weekly revenue chart data once per week.
+function getCurrentWeek() {
+  const date = new Date();
+
+  // Get Monday of the current week
+  const day = date.getDay();
+  const difference = day === 0 ? -6 : 1 - day;
+
+  date.setDate(date.getDate() + difference);
+
+  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+}
+
+
+function checkForNewWeek() {
+  const currentWeek = getCurrentWeek();
+
+  const lastResetWeek = localStorage.getItem("revenueLastResetWeek");
+
+  if (!lastResetWeek) {
+    localStorage.setItem("revenueLastResetWeek", currentWeek);
+    return;
+  }
+
+  if (lastResetWeek !== currentWeek) {
+    // Functions to execute on a new week
+    resetWeeklyRevenue();
+    resetWeeklySales()
+    resetWeeklyOrders()
+    //reseting the orders count for the week
+    OrdersCount.lastWeek[0] = OrdersCount.thisWeek[0]
+    OrdersCount.thisWeek[0] = 0
+    UpdateOrdersCount()
+    //reseting the sales count for the week
+    SalesCount.lastWeek[0] = SalesCount.thisWeek[0]
+    SalesCount.thisWeek[0] = 0
+    updateSalesCrates()
+    //reseting the purchase count for the week
+    PurchasesCount.lastWeek[0] = PurchasesCount.thisWeek[0]
+    PurchasesCount.thisWeek[0] = 0
+    updatePurchasedCrates()
+    //reseting the Revenue count for the week
+    RevenueCount.lastWeek[0] = RevenueCount.thisWeek[0]
+    RevenueCount.thisWeek[0] = 0
+    totalEarning()
+    //reseting the Profits count for the week
+    ProfitCount.lastWeek[0] = ProfitCount.thisWeek[0]
+    ProfitCount.thisWeek[0] = 0
+    UpdateProfits()
+    alert("New Week!!")
+
+
+    // Remember that this week's reset has happened
+    localStorage.setItem("revenueLastResetWeek", currentWeek);
+  }
+}
+
+checkForNewWeek()
+
+function checkForNewDay() {
+  const date = new Date();
+
+  const currentDay = `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+
+  const lastResetDay = localStorage.getItem("lastResetDay");
+
+  if (!lastResetDay) {
+    localStorage.setItem("lastResetDay", currentDay);
+    return;
+  }
+
+  if (lastResetDay !== currentDay) {
+    // Functions to execute on a new day
+    //resetting the date in the Dashboard
+    displayDateinDashboard()
+    //reseting the orders count for the day
+    OrdersCount.yesterday[0] = OrdersCount.today[0]
+    OrdersCount.today[0] = 0
+    UpdateOrdersCount()
+    //reseting the sales count for the day
+    SalesCount.yesterday[0] = SalesCount.today[0]
+    SalesCount.today[0] = 0
+    updateSalesCrates()
+    //reseting the purchases count for the day
+    PurchasesCount.yesterday[0] = PurchasesCount.today[0]
+    PurchasesCount.today[0] = 0
+    updatePurchasedCrates()
+    //reseting the revenue count for the day
+    RevenueCount.yesterday[0] = RevenueCount.today[0]
+    RevenueCount.today[0] = 0
+    totalEarning()
+    //reseting the profit count for the day
+    ProfitCount.yesterday[0] = ProfitCount.today[0]
+    ProfitCount.today[0] = 0
+    UpdateProfits()
+    alert("New Day!!")
+
+    localStorage.setItem("lastResetDay", currentDay);
+  }
+}
+
+checkForNewDay()
+
+
+function checkForNewMonth() {
+  const date = new Date();
+
+  const currentMonth = `${date.getFullYear()}-${date.getMonth() + 1}`;
+
+  const lastResetMonth = localStorage.getItem("lastResetMonth");
+
+  if (!lastResetMonth) {
+    localStorage.setItem("lastResetMonth", currentMonth);
+    return;
+  }
+
+  if (lastResetMonth !== currentMonth) {
+
+    // Functions to execute on a new month
+    //reseting the orders count for the month
+    OrdersCount.lastMonth[0] = OrdersCount.thisMonth[0]
+    OrdersCount.thisMonth[0] = 0
+    UpdateOrdersCount()
+    //reseting the sales count for the month
+    SalesCount.lastMonth[0] = SalesCount.thisMonth[0]
+    SalesCount.thisMonth[0] = 0
+    updateSalesCrates()
+    //reseting the orders count for the month
+    PurchasesCount.lastMonth[0] = PurchasesCount.thisMonth[0]
+    PurchasesCount.thisMonth[0] = 0
+    updatePurchasedCrates()
+    //reseting the orders count for the month
+    RevenueCount.lastMonth[0] = RevenueCount.thisMonth[0]
+    RevenueCount.thisMonth[0] = 0
+    totalEarning()
+    //reseting the orders count for the month
+    ProfitCount.lastMonth[0] = ProfitCount.thisMonth[0]
+    ProfitCount.thisMonth[0] = 0
+    UpdateProfits()
+    alert("New month!!")
+
+    localStorage.setItem("lastResetMonth", currentMonth);
+  }
+}
+
+checkForNewMonth()
+
+function checkForNewSixMonths() {
+  const date = new Date();
+
+  const currentPeriod = `${date.getFullYear()}-${date.getMonth() < 6 ? "H1" : "H2"}`;
+
+  const lastResetPeriod = localStorage.getItem("lastResetSixMonths");
+
+  if (!lastResetPeriod) {
+    localStorage.setItem("lastResetSixMonths", currentPeriod);
+    return;
+  }
+
+  if (lastResetPeriod !== currentPeriod) {
+
+    // Functions to execute every six months
+
+
+    localStorage.setItem("lastResetSixMonths", currentPeriod);
+  }
+}
+
+function checkForNewYear() {
+  const date = new Date();
+
+  const currentYear = date.getFullYear().toString();
+
+  const lastResetYear = localStorage.getItem("lastResetYear");
+
+  if (!lastResetYear) {
+    localStorage.setItem("lastResetYear", currentYear);
+    return;
+  }
+
+  if (lastResetYear !== currentYear) {
+
+    // Functions to execute on a new year
+    //reseting the orders count for the year
+    OrdersCount.lastYear[0] = OrdersCount.thisyear[0]
+    OrdersCount.thisyear[0] = 0
+    UpdateOrdersCount()
+    //reseting the orders count for the year
+    SalesCount.lastYear[0] = SalesCount.thisyear[0]
+    SalesCount.thisyear[0] = 0
+    updateSalesCrates()
+    //reseting the orders count for the year
+    PurchasesCount.lastYear[0] = PurchasesCount.thisyear[0]
+    PurchasesCount.thisyear[0] = 0
+    updatePurchasedCrates()
+    //reseting the orders count for the year
+    RevenueCount.lastYear[0] = RevenueCount.thisyear[0]
+    RevenueCount.thisyear[0] = 0
+    totalEarning()
+    //reseting the orders count for the year
+    ProfitCount.lastYear[0] = ProfitCount.thisyear[0]
+    ProfitCount.thisyear[0] = 0
+    UpdateProfits()
+    alert("New Year!!")
+
+    localStorage.setItem("lastResetYear", currentYear);
+  }
+}
+checkForNewYear()
+// OPTIONAL, but still under CONSIDERATION!
+// function checkAllDatePeriods() {
+//   checkForNewDay();
+//   checkForNewWeek();
+//   checkForNewMonth();
+//   checkForNewSixMonths();
+//   checkForNewYear();
+// }
 
 
 
@@ -1448,22 +2487,17 @@ updatePurchasedCrates()
 
 
 
-
-
-
-
-
-
-
-
-
+// Fix the updateEarnings fuction
+// For now it calculates the total amount in the order data, so if you create and order for an entire year, it'll be showing the total you've made over the year
+// Fix it, so that it'll show the orders taotal for this week there, but in financial area, it should show the revenue made this year, past 6 month, past month, and past week, and today, just like the revenue chart, but no chart just text like(card) like the orders today in the orders section.
+// ==================================End!===============================
 
 // This code is for the checking passowrd. NO CODE SHOULD BE WRITTEN UNDER IT
 // Manage account area
 // it'll ask for passwords, so that anyone cannot just go there and look at sensitive information, like finance, customers, and orders.
 const manageAccountForm = document.getElementById("signInForm");
 const manageAccountFormInnerHtml = manageAccountForm.innerHTML;
-let isLoggedin = false;
+let isLoggedin = true; // I made it true here so i won't have to login everytime
 UserData = {
   name: "Emmanuel",
   pasword: "a",

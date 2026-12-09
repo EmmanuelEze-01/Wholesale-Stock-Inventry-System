@@ -120,55 +120,55 @@ const DATA = {
 };
 
 // /* ---------- Revenue: smooth line ---------- */
-const revenueChart = new Chart(document.getElementById("revenueChart"), {
-  type: "line",
-  data: {
-    labels: DATA.revenue.week.labels,
-    datasets: [
-      {
-        label: "This week",
-        data: DATA.revenue.week.thisWeek,
-        borderColor: col("chart-revenue-line-1"),
-        tension: 0.45,
-        pointRadius: 0,
-        borderWidth: 3,
-      },
-      {
-        label: "Last week",
-        data: DATA.revenue.week.lastWeek,
-        borderColor: col("chart-revenue-line-2"),
-        tension: 0.45,
-        pointRadius: 0,
-        borderWidth: 3,
-      },
-    ],
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    interaction: { mode: "index", intersect: false },
-    scales: {
-      x: {
-        grid: { display: false },
-        border: { display: false },
-        ticks: { display: false },
-      },
-      y: {
-        grid: { color: col("card-revenue-line") },
-        border: { display: false },
-        ticks: { display: false },
-      },
-    },
-    plugins: {
-      tooltip: {
-        callbacks: {
-          label: (c) => c.dataset.label + ": " + naira(c.parsed.y),
-        },
-      },
-      legend: { labels: { pointStyle: "circle" } },
-    },
-  },
-});
+// const revenueChart = new Chart(document.getElementById("revenueChart"), {
+//   type: "line",
+//   data: {
+//     labels: DATA.revenue.week.labels,
+//     datasets: [
+//       {
+//         label: "This week",
+//         data: DATA.revenue.week.thisWeek,
+//         borderColor: col("chart-revenue-line-1"),
+//         tension: 0.45,
+//         pointRadius: 0,
+//         borderWidth: 3,
+//       },
+//       {
+//         label: "Last week",
+//         data: DATA.revenue.week.lastWeek,
+//         borderColor: col("chart-revenue-line-2"),
+//         tension: 0.45,
+//         pointRadius: 0,
+//         borderWidth: 3,
+//       },
+//     ],
+//   },
+//   options: {
+//     responsive: true,
+//     maintainAspectRatio: false,
+//     interaction: { mode: "index", intersect: false },
+//     scales: {
+//       x: {
+//         grid: { display: false },
+//         border: { display: false },
+//         ticks: { display: false },
+//       },
+//       y: {
+//         grid: { color: col("card-revenue-line") },
+//         border: { display: false },
+//         ticks: { display: false },
+//       },
+//     },
+//     plugins: {
+//       tooltip: {
+//         callbacks: {
+//           label: (c) => c.dataset.label + ": " + naira(c.parsed.y),
+//         },
+//       },
+//       legend: { labels: { pointStyle: "circle" } },
+//     },
+//   },
+// });
 
 // /* ---------- Orders Overview: grouped, rounded bars ---------- */
 const bar = (label, data, color) => ({
@@ -258,83 +258,83 @@ const topCategoryChart = new Chart(
 );
 
 // /* ---------- Top Brand: smooth line ---------- */
-const topBrandChart = new Chart(document.getElementById("topBrandChart"), {
-  type: "line",
-  data: {
-    labels: DATA.revenue.week.labels,
-    datasets: [
-      {
-        label: "This week",
-        data: DATA.revenue.week.thisWeek,
-        borderColor: col("chart-revenue-line-1"),
-        tension: 0.45,
-        pointRadius: 0,
-        borderWidth: 3,
-      },
-      {
-        label: "Last week",
-        data: DATA.revenue.week.lastWeek,
-        borderColor: col("chart-revenue-line-2"),
-        tension: 0.45,
-        pointRadius: 0,
-        borderWidth: 3,
-      },
-    ],
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    interaction: { mode: "index", intersect: false },
-    scales: {
-      x: {
-        grid: { display: false },
-        border: { display: false },
-        ticks: { display: false },
-      },
-      y: {
-        grid: { color: col("card-revenue-line") },
-        border: { display: false },
-        ticks: { display: false },
-      },
-    },
-    plugins: {
-      tooltip: {
-        callbacks: {
-          label: (c) => c.dataset.label + ": " + naira(c.parsed.y),
-        },
-      },
-      legend: { labels: { pointStyle: "circle" } },
-    },
-  },
-});
+// const topBrandChart = new Chart(document.getElementById("topBrandChart"), {
+//   type: "line",
+//   data: {
+//     labels: DATA.revenue.week.labels,
+//     datasets: [
+//       {
+//         label: "This week",
+//         data: DATA.revenue.week.thisWeek,
+//         borderColor: col("chart-revenue-line-1"),
+//         tension: 0.45,
+//         pointRadius: 0,
+//         borderWidth: 3,
+//       },
+//       {
+//         label: "Last week",
+//         data: DATA.revenue.week.lastWeek,
+//         borderColor: col("chart-revenue-line-2"),
+//         tension: 0.45,
+//         pointRadius: 0,
+//         borderWidth: 3,
+//       },
+//     ],
+//   },
+//   options: {
+//     responsive: true,
+//     maintainAspectRatio: false,
+//     interaction: { mode: "index", intersect: false },
+//     scales: {
+//       x: {
+//         grid: { display: false },
+//         border: { display: false },
+//         ticks: { display: false },
+//       },
+//       y: {
+//         grid: { color: col("card-revenue-line") },
+//         border: { display: false },
+//         ticks: { display: false },
+//       },
+//     },
+//     plugins: {
+//       tooltip: {
+//         callbacks: {
+//           label: (c) => c.dataset.label + ": " + naira(c.parsed.y),
+//         },
+//       },
+//       legend: { labels: { pointStyle: "circle" } },
+//     },
+//   },
+// });
 
 // /* ---------- Drinks Availability: doughnut ---------- */
-const drinksChart = new Chart(document.getElementById("drinksChart"), {
-  type: "doughnut",
-  data: {
-    labels: DATA.drinks.labels,
-    datasets: [
-      {
-        data: DATA.drinks.values,
-        backgroundColor: [
-          col("status-high"),
-          col("status-low"),
-          col("status-out"),
-        ],
-        borderWidth: 0,
-        spacing: 2,
-      },
-    ],
-  },
-  options: {
-    responsive: true,
-    maintainAspectRatio: false,
-    cutout: "58%",
-    plugins: {
-      legend: { align: "center", labels: { pointStyle: "line" } },
-    },
-  },
-});
+// const drinksChart = new Chart(document.getElementById("drinksChart"), {
+//   type: "doughnut",
+//   data: {
+//     labels: DATA.drinks.labels,
+//     datasets: [
+//       {
+//         data: DATA.drinks.values,
+//         backgroundColor: [
+//           col("status-high"),
+//           col("status-low"),
+//           col("status-out"),
+//         ],
+//         borderWidth: 0,
+//         spacing: 2,
+//       },
+//     ],
+//   },
+//   options: {
+//     responsive: true,
+//     maintainAspectRatio: false,
+//     cutout: "58%",
+//     plugins: {
+//       legend: { align: "center", labels: { pointStyle: "line" } },
+//     },
+//   },
+// });
 
 // document.getElementById("drinkTotal").textContent = DATA.drinks.values.reduce(
 //   (a, b) => a + b,
@@ -342,67 +342,67 @@ const drinksChart = new Chart(document.getElementById("drinksChart"), {
 // );
 
 // // /* ---------- Top Drinks: plain CSS progress bars (no Chart.js needed) ---------- */
-document.getElementById("top-drink-card").innerHTML = DATA.topDrinks
-  .map(
-    (d) => `
-  <div class="tp-track">
-        <div class="tp-track-head">
-            <span>${d.name}</span>
-            <span>${d.pct}%</span>
-        </div>
-        <div class="tp-trackarea">
-            <div class="track-length" style="width:${d.pct}%;background:${col(d.color)}"></div>
-        </div>
-    </div>`,
-  )
-  .join("");
+// document.getElementById("top-drink-card").innerHTML = DATA.topDrinks
+//   .map(
+//     (d) => `
+//   <div class="tp-track">
+//         <div class="tp-track-head">
+//             <span>${d.name}</span>
+//             <span>${d.pct}%</span>
+//         </div>
+//         <div class="tp-trackarea">
+//             <div class="track-length" style="width:${d.pct}%;background:${col(d.color)}"></div>
+//         </div>
+//     </div>`,
+//   )
+//   .join("");
 
-document.getElementById("low-stock-card").innerHTML = DATA.lowStock
-  .map(
-    (d) => `
-                        <div class="ls-card-cnt">
-                                <span>${d.name}</span>
-                                <span style="background-color:${col(d.bg)}; color:${col(d.color)};">${d.amt} Crates</span>
-                        </div>`,
-  )
-  .join("");
+// document.getElementById("low-stock-card").innerHTML = DATA.lowStock
+//   .map(
+//     (d) => `
+//                         <div class="ls-card-cnt">
+//                                 <span>${d.name}</span>
+//                                 <span style="background-color:${col(d.bg)}; color:${col(d.color)};">${d.amt} Crates</span>
+//                         </div>`,
+//   )
+//   .join("");
 
 // // /* ---------- "This Week" dropdowns ---------- */
-document.getElementById("revenue-select").addEventListener("change", (e) => {
-  const d = DATA.revenue[e.target.value];
-  revenueChart.data.labels = d.labels;
-  revenueChart.data.datasets[0].data = d.thisWeek;
-  revenueChart.data.datasets[1].data = d.lastWeek;
+// document.getElementById("revenue-select").addEventListener("change", (e) => {
+//   const d = DATA.revenue[e.target.value];
+//   revenueChart.data.labels = d.labels;
+//   revenueChart.data.datasets[0].data = d.thisWeek;
+//   revenueChart.data.datasets[1].data = d.lastWeek;
 
-  if (e.target.value == "month") {
-    revenueChart.data.datasets[0].data = d.thisMonth;
-    revenueChart.data.datasets[0].label = "This Month";
-    revenueChart.data.datasets[1].data = d.lastMonth;
-    revenueChart.data.datasets[1].label = "Last Month";
-  }
+//   if (e.target.value == "month") {
+//     revenueChart.data.datasets[0].data = d.thisMonth;
+//     revenueChart.data.datasets[0].label = "This Month";
+//     revenueChart.data.datasets[1].data = d.lastMonth;
+//     revenueChart.data.datasets[1].label = "Last Month";
+//   }
 
-  if (e.target.value == "lastthreemonth") {
-    revenueChart.data.datasets[0].data = d.thisQuater;
-    revenueChart.data.datasets[0].label = "This Quater";
-    revenueChart.data.datasets[1].data = d.lastQuater;
-    revenueChart.data.datasets[1].label = "Last Quater";
-  }
+//   if (e.target.value == "lastthreemonth") {
+//     revenueChart.data.datasets[0].data = d.thisQuater;
+//     revenueChart.data.datasets[0].label = "This Quater";
+//     revenueChart.data.datasets[1].data = d.lastQuater;
+//     revenueChart.data.datasets[1].label = "Last Quater";
+//   }
 
-  if (e.target.value == "lastsixmonth") {
-    revenueChart.data.datasets[0].data = d.thisHalf;
-    revenueChart.data.datasets[0].label = "This Half";
-    revenueChart.data.datasets[1].data = d.lastHalf;
-    revenueChart.data.datasets[1].label = "Last Half";
-  }
+//   if (e.target.value == "lastsixmonth") {
+//     revenueChart.data.datasets[0].data = d.thisHalf;
+//     revenueChart.data.datasets[0].label = "This Half";
+//     revenueChart.data.datasets[1].data = d.lastHalf;
+//     revenueChart.data.datasets[1].label = "Last Half";
+//   }
 
-  if (document.getElementById("revenue-select").value == "year") {
-    revenueChart.data.datasets[0].data = d.thisYear;
-    revenueChart.data.datasets[0].label = "This Year";
-    revenueChart.data.datasets[1].data = d.lastYear;
-    revenueChart.data.datasets[1].label = "Last Year";
-  }
-  revenueChart.update();
-});
+//   if (document.getElementById("revenue-select").value == "year") {
+//     revenueChart.data.datasets[0].data = d.thisYear;
+//     revenueChart.data.datasets[0].label = "This Year";
+//     revenueChart.data.datasets[1].data = d.lastYear;
+//     revenueChart.data.datasets[1].label = "Last Year";
+//   }
+//   revenueChart.update();
+// });
 
 // document.getElementById("ordRange").addEventListener("change", (e) => {
 //   const d = DATA.orders[e.target.value];
@@ -430,49 +430,49 @@ document.getElementById("revenue-select").addEventListener("change", (e) => {
 
 // ORDER PAGES
 // /* ---------- Order page chart: smooth line ---------- */
-const ordersPageChart = new Chart(
-  document.getElementById("orders-page-chart"),
-  {
-    type: "line",
-    data: {
-      labels: DATA.ordersPage.labels,
-      datasets: [
-        {
-          label: "This week",
-          data: DATA.ordersPage.thisWeek,
-          borderColor: col("chart-revenue-line-1"),
-          tension: 0.45,
-          pointRadius: 0,
-          borderWidth: 3,
-        },
-      ],
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      interaction: { mode: "index", intersect: false },
-      scales: {
-        x: {
-          grid: { display: false },
-          border: { display: false },
-          ticks: { display: true, color: col("card-orders-text") },
-        },
-        y: {
-          grid: { color: col("card-revenue-line") },
-          border: { display: true, color: col("card-revenue-line")},
-          ticks: { display: false },
-        },
-      },
-      plugins: {
-        tooltip: {
-          callbacks: {
-            label: (c) => c.raw + " Orders",
-          },
-        },
-        legend: {
-          labels: { pointStyle: "circle", color: col("card-orders-text") },
-        },
-      },
-    },
-  },
-);
+// const ordersPageChart = new Chart(
+//   document.getElementById("orders-page-chart"),
+//   {
+//     type: "line",
+//     data: {
+//       labels: DATA.ordersPage.labels,
+//       datasets: [
+//         {
+//           label: "This week",
+//           data: DATA.ordersPage.thisWeek,
+//           borderColor: col("chart-revenue-line-1"),
+//           tension: 0.45,
+//           pointRadius: 0,
+//           borderWidth: 3,
+//         },
+//       ],
+//     },
+//     options: {
+//       responsive: true,
+//       maintainAspectRatio: false,
+//       interaction: { mode: "index", intersect: false },
+//       scales: {
+//         x: {
+//           grid: { display: false },
+//           border: { display: false },
+//           ticks: { display: true, color: col("card-orders-text") },
+//         },
+//         y: {
+//           grid: { color: col("card-revenue-line") },
+//           border: { display: true, color: col("card-revenue-line")},
+//           ticks: { display: false },
+//         },
+//       },
+//       plugins: {
+//         tooltip: {
+//           callbacks: {
+//             label: (c) => c.raw + " Orders",
+//           },
+//         },
+//         legend: {
+//           labels: { pointStyle: "circle", color: col("card-orders-text") },
+//         },
+//       },
+//     },
+//   },
+// );

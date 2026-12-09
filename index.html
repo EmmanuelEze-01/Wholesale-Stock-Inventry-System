@@ -89,7 +89,7 @@
                             </span>
                             
                             <div class="ins1">
-                                <span class="b1s-amt">₦12,384,839</span>
+                                <span class="b1s-amt" id="revText">₦12,384,839</span>
                                 <span class="b1s-tf">from this week</span>
                             </div>
 
@@ -140,8 +140,8 @@
                     <div class="panel">
                     <p>Drinks Availability</p>
                     <div class="head">
-                        <span>Total drink type</span>
-                        <span id="total">130</span>
+                        <span>Total drink</span>
+                        <span id="totaldrinksText">130</span>
                     </div>
                     <div class="box"><canvas id="drinksChart"></canvas></div>
                 
@@ -150,18 +150,18 @@
                 <div class="revenue-board">
                     <div class="he8ad">
                         <span>Revenue</span>
-                        <select id="revenue-select" class="revenue-selcet-option">
+                        <!-- <select id="revenue-select" class="revenue-selcet-option">
                             <option value="week">This Week</option>
                             <option value="month">Last Month</option>
                             <option value="lastthreemonth">Last 3 Months</option>
                             <option value="lastsixmonth">Last 6 Months</option>
                             <option value="year">Last Year</option>
-                        </select>
+                        </select> -->
                     </div>
                     <canvas id="revenueChart"></canvas>
                 </div>
 
-                <div class="order-overview-board">
+                <!-- <div class="order-overview-board">
                     <div class="he8ad">
                         <span>Orders Overview</span>
                         <select name="" id="order-overview-select" class="order-overview-select">
@@ -174,53 +174,67 @@
                         </select>
                     </div>
                     <canvas id="ordersChart"></canvas>
-                </div>
+                </div> -->
 
-                <div class="themes-button-container" style="overflow-y: scroll;">
-                    <p>For now this is the theme container, but later on, the themes will be in the nanage account area,and this place will contain notes,and a hyperlinks o when you cllokc on it, it'll send you to thr ntes conatainer, where you'll see all your note.</p>
-                    <button id="theme-1-btn">Theme 1</button>
-                    <button id="theme-2-btn">Theme 2</button>
-                    <button id="theme-3-btn">Theme 3</button>
-                    <button id="theme-4-btn">Theme 4</button>
-                    <button id="theme-5-btn">Theme 5</button>
-                    <button id="theme-6-btn">Theme 6</button>
-                    <button id="theme-7-btn">Theme 7</button>
-                    <button id="theme-8-btn">Theme 8</button>
-                    <button id="theme-9-btn">Theme 9</button>
-                    <button id="theme-10-btn">Theme 10</button>
-                    <button id="theme-11-btn">Theme 11</button>
-                    <button id="theme-12-btn">Theme 12</button>
+                <div class="themes-button-container">
+                    <div class="heading-desc">
+                        <span>Notes</span>
+                        <a onclick="switchMainContent('.note-link', 'note-content')">See more <i class="fa-solid fa-arrow-right"></i></a>
+                    </div>
+                    <div class="notes-container" id="notes-container">
+
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                        <div class="notes-list">
+                            <span>30-12-2026, 11:23:17 AM</span>
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Mollitia illum in aut amet odio veniam?</p>
+                        </div>
+                    </div>
            
                 </div>
 
-                <div class="top-category">
+                <!-- <div class="top-category">
                     <div class="he8ad">
-                        <span>Top Category </span>
-                        <select name="" id="order-overview-select" class="top-category-select">
-                            <option value="Last Week">This Week</option>
-                            <option value="Last Week">Last Week</option>
-                            <option value="Last Month">Last Month</option>
-                            <option value="Last 3 Months">Last 3 Months</option>
-                            <option value="Last 6 Months">Last 6 Months</option>
-                            <option value="Last Year">Last Year</option>
-                        </select>
+                        <span>Stock movement</span>
                     </div>
                     <canvas id="topCategoryChart"></canvas>
-                </div>
+                </div> -->
 
                 <div class="top-brand">
                     <div class="he8ad">
-                        <span>Top Brand</span>
-                        <select name="" class="top-brand-select">
+                        <span>Sales</span>
+                            <!-- <select name="" class="top-brand-select">
                             <option value="Last Week">This Week</option>
                             <option value="Last Week">Last Week</option>
                             <option value="Last Month">Last Month</option>
                             <option value="Last 3 Months">Last 3 Months</option>
                             <option value="Last 6 Months">Last 6 Months</option>
                             <option value="Last Year">Last Year</option>
-                        </select>
+                        </select> -->
                     </div>
-                    <canvas id="topBrandChart"></canvas>
+                    <canvas id="salesChart"></canvas>
                 </div>
 
                 <div class="orders-info">
@@ -272,8 +286,103 @@
                 </div>
                
                 <div class="top-drinks">
-                    <div class="head"><span>Top Drinks</span></div>
-                    <div id="top-drink-card">
+                    <div class="head"><span>Themes</span></div>
+                    <div class="thbtn">
+                        <button id="theme-1-btn">1 Ocean</button>
+                        <button id="theme-2-btn">2 Forest</button>
+                        <button id="theme-3-btn">3 Plum</button>
+                        <button id="theme-4-btn">4 Warm Graphite</button>
+                        <button id="theme-5-btn">5 Wine</button>
+                        <button id="theme-6-btn">6 Brutal</button>
+                        <button id="theme-7-btn">7 Neon</button>
+                        <button id="theme-8-btn">8 Deepsea</button>
+                        <button id="theme-9-btn">9 Colorblock</button>
+                        <button id="theme-10-btn">10 Terminal</button>
+                        <button id="theme-11-btn">11 Graphite</button>
+                        <button id="theme-12-btn">12 Cobalt</button>
+                        <button id="theme-13-btn">13 Emerald</button>
+                        <button id="theme-14-btn">14 Contrast</button>
+                        <button id="theme-15-btn">15 Violet</button>
+                        <button id="theme-16-btn">16 Deep Teal</button>
+                        <button id="theme-17-btn">17 Jade</button>
+                        <button id="theme-18-btn">18 Pine</button>
+                        <button id="theme-19-btn">19 Ocean</button>
+                        <button id="theme-20-btn">20 Azure</button>
+                        <button id="theme-21-btn">21 Royal</button>
+                        <button id="theme-22-btn">22 Indigo</button>
+                        <button id="theme-23-btn">23 Violet</button>
+                        <button id="theme-24-btn">24 Purple</button>
+                        <button id="theme-25-btn">25 Orchid</button>
+                        <button id="theme-26-btn">26 Plum Magenta</button>
+                        <button id="theme-27-btn">27 Steel</button>
+                        <button id="theme-28-btn">28 Neutral</button>
+                        <button id="theme-29-btn">29 Light Neutral</button>
+                        <button id="theme-30-btn">30 Slate Blue</button>
+                        <button id="theme-31-btn">31 Mint Dark</button>
+                        <button id="theme-32-btn">32 Vivid Cyan</button>
+                        <button id="theme-33-btn">33 Electric Blue</button>
+                        <button id="theme-34-btn">34 Vivid Emerald</button>
+                        <button id="theme-35-btn">35 Vivid Violet</button>
+                        <button id="theme-36-btn">36 Vivid Magenta</button>
+                        <button id="theme-37-btn">37 Teal Blue</button>
+                        <button id="theme-38-btn">38 Navy Soft</button>
+                        <button id="theme-39-btn">39 White Cards Blue</button>
+                        <button id="theme-40-btn">40 White Cards Green</button>
+                        <button id="theme-41-btn">41 White Cards Purple</button>
+                        <button id="theme-42-btn">42 White Cards Cyan</button>
+                        <button id="theme-43-btn">43 Colorblock Indigo</button>
+                        <button id="theme-44-btn">44 Brutal Teal</button>
+                        <button id="theme-45-btn">45 Terminal Green</button>
+                        <button id="theme-46-btn">46 Airy Blue</button>
+                        <button id="theme-47-btn">47 Airy Sky</button>
+                        <button id="theme-48-btn">48 Airy Teal</button>
+                        <button id="theme-49-btn">49 Airy Mint</button>
+                        <button id="theme-50-btn">50 Airy Violet</button>
+                        <button id="theme-51-btn">51 Airy Magenta</button>
+                        <button id="theme-52-btn">52 Pastel Blue</button>
+                        <button id="theme-53-btn">53 Pastel Aqua</button>
+                        <button id="theme-54-btn">54 Pastel Mint</button>
+                        <button id="theme-55-btn">55 Pastel Lavender</button>
+                        <button id="theme-56-btn">56 Pastel Pink</button>
+                        <button id="theme-57-btn">57 Pastel Periwinkle</button>
+                        <button id="theme-58-btn">58 Navy Sidebar</button>
+                        <button id="theme-59-btn">59 Teal Sidebar</button>
+                        <button id="theme-60-btn">60 Indigo Sidebar</button>
+                        <button id="theme-61-btn">61 Graphite Sidebar</button>
+                        <button id="theme-62-btn">62 Green Sidebar</button>
+                        <button id="theme-63-btn">63 Plum Sidebar</button>
+                        <button id="theme-64-btn">64 Tinted Lilac</button>
+                        <button id="theme-65-btn">65 Tinted Sky</button>
+                        <button id="theme-66-btn">66 Colorblock Blue</button>
+                        <button id="theme-67-btn">67 Colorblock Teal</button>
+                        <button id="theme-68-btn">68 Brutal Blue</button>
+                        <button id="theme-69-btn">69 Brutal Lilac</button>
+                        <button id="theme-70-btn">70 Soft Round Blue</button>
+                        <button id="theme-71-btn">71 Soft Round Mint</button>
+                        <button id="theme-72-btn">72 Minimal White</button>
+                        <button id="theme-73-btn">73 Mono White</button>
+                        <button id="theme-74-btn">74 Terminal Light</button>
+                        <button id="theme-75-btn">75 Tinted Aqua</button>
+                        <button id="theme-76-btn">76 Volt Split</button>
+                        <button id="theme-77-btn">77 Ultraviolet Dawn</button>
+                        <button id="theme-78-btn">78 Arctic Terminal</button>
+                        <button id="theme-79-btn">79 Neon Tokyo</button>
+                        <button id="theme-80-btn">80 Sky Chrome</button>
+                        <button id="theme-81-btn">81 Dark Mixed</button>
+                        <button id="theme-82-btn">82 Dark Softer</button>
+                        <button id="theme-83-btn">83 Teal Warm</button>
+                        <button id="theme-84-btn">84 Calm Slate</button>
+                        <button id="theme-85-btn">85 Solid Modern</button>
+                        <button id="theme-86-btn">86 Mint Plum</button>
+                        <button id="theme-87-btn">87 Sea Coral</button>
+                        <button id="theme-88-btn">88 Berry Lime</button>
+                        <button id="theme-89-btn">89 Navy Peach</button>
+                        <button id="theme-90-btn">90 Forest Lilac</button>
+                        <button id="theme-91-btn">91 Wine Aqua</button>
+                        <button id="theme-92-btn">92 Indigo Citrus</button>
+                        <button id="theme-93-btn">93 Teal Magenta</button>
+                        <button id="theme-94-btn">94 Copper Slate</button>
+                        <button id="theme-95-btn">95 Ocean Sunset</button>
                     </div>
                 </div>
                 <div class="low-stocks">
@@ -329,12 +438,9 @@
 
                         <div class="orders-overview">
                             <div class="head">
-                            <span>Order Overview</span>
-                            <p>Orders</p>
+                                <span>Order Overview</span>
                             </div>
-                            <!-- <div class="chart-cnt"> -->
-                                <canvas id="orders-page-chart"></canvas>
-                            <!-- </div> -->
+                            <canvas id="orders-page-chart"></canvas>
                         </div>
                     </div>
                     
@@ -455,8 +561,7 @@
                         <i class="fa-solid fa-plus"></i>
                     </button>
                 </section>
-                </div>
-
+            </div>
             <!-- Price -->
             <div class="price-content content-container" id="price-content" style="display: none;">
                   <div class="order-table">
@@ -560,6 +665,39 @@
             <!-- Inventory -->
             <div class="inventory-content content-container" id="inventory-content" style="display: none;">
                 <section>
+                    <button onclick="showAddDrinkForm()" id="shdfrm">Add a new drink</button>
+                    <div class="add-new-drink-form" id="add-new-drink-form" style="display: none;">
+                        <h2>Add drink</h2>
+                        <div class="andf-row">
+                            <div>
+                                <label>Drink Name:</label>
+                                <input type="text" style="width: 300px !important;" id="add-drink-drink-name-input">
+                            </div>
+                            <div>
+                                <label>Amount in stock:</label>
+                                <input type="number" id="add-drink-drink-amt-input">
+                            </div>                            
+                        </div>
+                        <div class="andf-row">
+                            <div>
+                                <label>Cost Price:</label>
+                                <input type="number" id="add-drink-drink-cp-input">
+                            </div>
+                            <div>
+                                <label>Selling price (1):</label>
+                                <input type="number" id="add-drink-drink-sp-one-input">
+                            </div>                            
+                            <div>
+                                <label>Selling price (2):</label>
+                                <input type="number" id="add-drink-drink-sp-two-input">
+                            </div>                            
+                            <div>
+                                <label>Selling price (3):</label>
+                                <input type="number" id="add-drink-drink-sp-three-input">
+                            </div>                            
+                        </div>
+                        <button><i class="fa-plus fa-solid" onclick="AddDrinks()"></i>Add Drink</button>
+                    </div>
                     <div class="order-table">
                         <div class="orders-info">
                             <div class="info-table">
@@ -732,7 +870,210 @@
                 </section>
             </div>
             <!-- Finances -->
-            <div class="finance-content content-container" id="finance-content" style="display: none;"></div>
+            <div class="finance-content content-container" id="finance-content" style="display: none;">
+                <section>
+                    <div class="revenue-area">
+                        <h3>Revenue</h3>
+                    <div class="cntd">
+                        <div class="current">
+                        <div class="rev-cards">
+                            <span id="rev-rev-tyr">₦ 2,000,000,000</span>
+                            <p>This year</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-tmth">₦ 200,000,000</span>
+                            <p>This month</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-twk">₦ 17,000,000</span>
+                            <p>This week</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-ttd">₦ 17,000,000</span>
+                            <p>Today</p>
+                        </div> 
+                        </div>
+                        <div class="past">
+                        <div class="rev-cards">
+                            <span id="rev-rev-lyr">₦ 2,000,000,000</span>
+                            <p>last year</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-lmth">₦ 200,000,000</span>
+                            <p>last month</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-lwk">₦ 17,000,000</span>
+                            <p>last week</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="rev-rev-yst">₦ 17,000,000</span>
+                            <p>Yesterday</p>
+                        </div> 
+                        </div>
+                        </div>
+                    </div>
+                    <div class="profit-area">
+                        <h3>Profits</h3>
+                    <div class="cntd">
+                
+                        <div class="current">
+                        <div class="rev-cards">
+                            <span id="prf-prf-tyr">₦ 2,000,000,000</span>
+                            <p>This year</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-tmth">₦ 200,000,000</span>
+                            <p>This month</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-twk">₦ 17,000,000</span>
+                            <p>This week</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-ttd">₦ 17,000,000</span>
+                            <p>Today</p>
+                        </div> 
+                        </div>
+                        <div class="past">
+                        <div class="rev-cards">
+                            <span id="prf-prf-lyr">₦ 2,000,000,000</span>
+                            <p>last year</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-lmth">₦ 200,000,000</span>
+                            <p>last month</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-lwk">₦ 17,000,000</span>
+                            <p>last week</p>
+                        </div> 
+                        <div class="rev-cards">
+                            <span id="prf-prf-yst">₦ 17,000,000</span>
+                            <p>Yesterday</p>
+                        </div> 
+                        </div>
+                        </div>
+                    </div>
+                    <div class="sales-area">
+                        <h3>Stats</h3>
+
+                        <div class="weekly">
+                            <span style="font-size: 1.1rem !important; font-weight: 700; color: var(--logo-color);">Week:</span>
+                            <div class="current">
+                                <div class="rev-cards">
+                                    <h5>Sales:</h5>
+                                    <span id="fin-sl-twk">₦ 2,000,000,000</span>
+                                    <p>This Week</p>
+                                </div>  
+                                <div class="rev-cards">
+                                    <h5>purchases:</h5>
+                                    <span id="fin-pur-twk">₦ 200,000,000</span>
+                                    <p>This Week</p>
+                                </div> 
+                                <div class="rev-cards">
+                                    <h5>Orders:</h5>
+                                    <span id="fin-ord-twk">₦ 17,000,000</span>
+                                    <p>This Week</p>
+                                </div> 
+                            </div>
+                            <div class="past">
+                            <div class="rev-cards">
+                                <h5>Sales:</h5>
+                                <span id="fin-sl-lwk">₦ 2,000,000,000</span>
+                                <p>Last Week</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>purchases:</h5>
+                                <span id="fin-pur-lwk">₦ 200,000,000</span>
+                                <p>Last Week</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>Orders:</h5>
+                                <span id="fin-ord-lwk">₦ 17,000,000</span>
+                                <p>Last Week</p>
+                            </div> 
+                            </div>
+                        </div>
+                         <div class="montly">
+                            <span style="font-size: 1.1rem !important; font-weight: 700; color: var(--logo-color);">Month:</span>
+
+
+                            <div class="current">
+                            <div class="rev-cards">
+                                <h5>Sales:</h5>
+                                <span id="fin-sl-tmth">₦ 2,000,000,000</span>
+                                <p>This month</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>purchases:</h5>
+                                <span id="fin-pur-tmth">₦ 200,000,000</span>
+                                <p>This month</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>Orders:</h5>
+                                <span id="fin-ord-tmth">₦ 17,000,000</span>
+                                <p>This month</p>
+                            </div> 
+                            </div>
+                            <div class="past">
+                            <div class="rev-cards">
+                                <h5>Sales:</h5>
+                                <span id="fin-sl-lmth">₦ 2,000,000,000</span>
+                                <p>Last month</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>purchases:</h5>
+                                <span id="fin-pur-lmth">₦ 200,000,000</span>
+                                <p>Last month</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>Orders:</h5>
+                                <span id="fin-ord-lmth">₦ 17,000,000</span>
+                                <p>Last month</p>
+                            </div> 
+                            </div>
+                        </div>
+                        <div class="year">
+                            <span style="font-size: 1.1rem !important; font-weight: 700; color: var(--logo-color);">Year:</span>
+                            <div class="current">
+                            <div class="rev-cards">
+                                <h5>Sales:</h5>
+                                <span id="fin-sl-tyr">₦ 2,000,000,000</span>
+                                <p>This year</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>purchases:</h5>
+                                <span id="fin-pur-tyr">₦ 200,000,000</span>
+                                <p>This year</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>Orders:</h5>
+                                <span id="fin-ord-tyr">₦ 17,000,000</span>
+                                <p>This year</p>
+                            </div> 
+                            </div>
+                            <div class="past">
+                            <div class="rev-cards">
+                                <h5>Sales:</h5>
+                                <span id="fin-sl-lyr">₦ 2,000,000,000</span>
+                                <p>Last year</p>
+                            </div>
+                            <div class="rev-cards">
+                                <h5>purchases:</h5>
+                                <span id="fin-pur-lyr">₦ 200,000,000</span>
+                                <p>Last year</p>
+                            </div> 
+                            <div class="rev-cards">
+                                <h5>Orders:</h5>
+                                <span id="fin-ord-lyr">₦ 17,000,000</span>
+                                <p>Last year</p>
+                            </div> 
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
             <!-- Manage Account -->
             <div class="manage-account-content content-container" id="manage-account-content" style="display: none;">
                 <section>
@@ -917,6 +1258,55 @@
                         </div>
                     </div>
                 </section>
+            </div>
+            <!-- Notes -->
+            <div class="notes-content content-container" id="note-content" style="display: none;">
+               <section>
+                <div class="add-notes-form">
+                    <h3>Add a new note</h3>
+                    <textarea id="add-note-ta"></textarea>
+                    <div>
+                        <button style="background: var(--accent-4);" onclick="cancelNote()">Cancel</button>
+                        <button style="background: var(--accent-3);" onclick="addNewNote()">Add Note <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+                <div class="cnt-nts" id="cnt-nts">
+
+                    <div class="notes-content-cnt">
+                        <div class="ni">
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Qui mollitia, dolores porro ipsum libero a omnis! Optio dolorum ipsam quam repudiandae quis. Officia harum tempora culpa aperiam veritatis mollitia, soluta modi itaque architecto, eos ex similique temporibus at officiis laborum quam iusto nobis illum, voluptas nihil maiores quis eum quasi. Animi, quidem impedit fuga vero illo neque fugiat sint. Repellendus incidunt minus soluta quod cumque ea qui distinctio ab ipsa eligendi in sint atque voluptates omnis asperiores tempora est, dolores fugiat molestiae eum, laborum ipsam excepturi! Debitis quae repellat quibusdam dolorum dolore qui, itaque soluta ea corporis asperiores consequuntur quidem!
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione veritatis accusantium tenetur. Eius officia, debitis iusto corporis explicabo sed. Quisquam, at cumque! Impedit omnis asperiores beatae eum vel mollitia et!
+                            </p>
+                        </div>
+                        <div class="n-btns-cnt">
+                            <i class="fa-solid fa-trash"></i>
+                            <span>30-12-2026, 11:23:17</span>
+                        </div>
+                    </div>
+                    <div class="notes-content-cnt">
+                        <div class="ni">
+                            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Qui mollitia, dolores porro ipsum libero a omnis! Optio dolorum ipsam quam repudiandae quis. Officia harum tempora culpa aperiam veritatis mollitia, soluta modi itaque architecto, eos ex similique temporibus at officiis laborum quam iusto nobis illum, voluptas nihil maiores quis eum quasi. Animi, quidem impedit fuga vero illo neque fugiat sint. Repellendus incidunt minus soluta quod cumque ea qui distinctio ab ipsa eligendi in sint atque voluptates omnis asperiores tempora est, dolores fugiat molestiae eum, laborum ipsam excepturi! Debitis quae repellat quibusdam dolorum dolore qui, itaque soluta ea corporis asperiores consequuntur quidem!
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione veritatis accusantium tenetur. Eius officia, debitis iusto corporis explicabo sed. Quisquam, at cumque! Impedit omnis asperiores beatae eum vel mollitia et!
+                            </p>
+                        </div>
+                        <div class="n-btns-cnt">
+                            <i class="fa-solid fa-trash"></i>
+                            <span>30-12-2026, 11:23:17</span>
+                        </div>
+                    </div>
+                    <div class="notes-content-cnt">
+                        <div class="ni">
+                            <p>Hel ipsum dolor sit amet consectetur adipisicing elit. Qui mollitia, dolores porro ipsum libero a omnis! Optio dolorum ipsam quam repudiandae quis. Officia harum tempora culpa aperiam veritatis mollitia, soluta modi itaque architecto, eos ex similique temporibus at officiis laborum quam iusto nobis illum, voluptas nihil maiores quis eum quasi. Animi, quidem impedit fuga vero illo neque fugiat sint. Repellendus incidunt minus soluta quod cumque ea qui distinctio ab ipsa eligendi in sint atque voluptates omnis asperiores tempora est, dolores fugiat molestiae eum, laborum ipsam excepturi! Debitis quae repellat quibusdam dolorum dolore qui, itaque soluta ea corporis asperiores consequuntur quidem!
+                                Lorem ipsum dolor sit amet consectetur adipisicing elit. Ratione veritatis accusantium tenetur. Eius officia, debitis iusto corporis explicabo sed. Quisquam, at cumque! Impedit omnis asperiores beatae eum vel mollitia et!
+                            </p>
+                        </div>
+                        <div class="n-btns-cnt">
+                            <i class="fa-solid fa-trash"></i>
+                            <span>30-12-2026, 11:23:17</span>
+                        </div>
+                    </div>
+                </div>
+               </section>
             </div>
             
             

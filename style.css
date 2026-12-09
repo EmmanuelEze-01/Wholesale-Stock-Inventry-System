@@ -14226,7 +14226,7 @@ select option {
 
 .content-container .revenue-board {
   background-color: var(--card-revenue-bg);
-  grid-column: 1/3;
+  grid-column: 1/5;
   grid-row: 3/5;
   padding: 10px;
   display: flex;
@@ -14287,7 +14287,7 @@ select option {
 } */
 
 /* ORDER OVERVIEW BOARD */
-
+/* 
 .content-container .order-overview-board {
   background-color: var(--card-orders-bg);
   grid-column: 3/5;
@@ -14321,7 +14321,7 @@ select option {
 
 .content-container .order-overview-board span {
   color: var(--card-orders-text);
-}
+} */
 
 /* .content-container .order-overview-board select,
 .content-container .top-brand select,
@@ -14373,21 +14373,73 @@ select option {
   grid-row: 4/8;
   padding: 20px;
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  gap: 10px;
+  flex-direction: column;
 
-  button {
-    width: 100px;
-    height: 50px;
-    cursor: pointer;
-    background: transparent;
-    border: 3px solid var(--card-low-stock-line);
-    border-radius: 5px;
+  .heading-desc{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
     color: var(--card-revenue-text);
+    
+    span{
+      font-weight: 700;
+    }
+
+    a{
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: underline;
+      cursor: pointer;
+      color: var(--logo-color);
+    }
+
+    a:hover{
+      text-decoration: none;
+    }
   }
+
+
+
+  .notes-container{
+    display: flex;
+    flex-direction: column-reverse;
+    width: 100%;
+    height: 400px !important;
+    gap: 20px;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+    border-radius: 0;
+  }
+
 }
 
-.content-container .top-category {
+.themes-button-container .notes-list{
+      width: 100%;
+      height: 100px !important;
+      border-radius: 5px;
+      flex: 0 0 100px;
+      padding: 5px;
+      overflow: hidden;
+      background-color: var(--card-revenue-inner);
+      color: var(--card-revenue-text);
+      
+      span{
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--accent-5);
+      }
+
+      p{
+        font-size: 14px;
+        text-align: left;
+        font-weight: 500;
+      }
+    }
+
+/* .content-container .top-category {
   background-color: var(--card-orders-bg);
   grid-column: 1/3;
   grid-row: 5/7;
@@ -14406,12 +14458,12 @@ select option {
   height: 85%;
   padding-bottom: 30px;
   background: transparent;
-}
+} */
 
 /* TOP BRAND */
 .content-container .top-brand {
   background-color: var(--card-revenue-bg);
-  grid-column: 3/5;
+  grid-column: 1/5;
   grid-row: 5/7;
   padding: 10px;
   display: flex;
@@ -14549,6 +14601,32 @@ select option {
   display: flex;
   flex-direction: column;
   gap: 10px;
+
+  button {
+    width: 100%;
+    height: 50px;
+    cursor: pointer;
+    background: transparent;
+    font-size: 14px;
+    font-weight: 700;
+    border: 3px solid var(--card-low-stock-line);
+    border-radius: 5px;
+    color: var(--card-revenue-text);
+  }
+  
+
+  .thbtn{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    overflow-y: scroll;
+    border-radius: 0;
+    scrollbar-width: thin;
+    scrollbar-color:  transparent transparent;
+    padding-right: 10px;
+  }
+
+  
 }
 
 .top-drinks .head {
@@ -14949,21 +15027,160 @@ select option {
 }
 
 /* PDF MODE  */
+
+/* ==============================
+   PDF RECEIPT STYLING ONLY
+============================== */
+
 .pdf-mode {
     width: 74mm !important;
     box-sizing: border-box;
     padding: 4mm !important;
     background: #ffffff !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+    font-size: 12px !important;
+    line-height: 1.45 !important;
 }
 
+/* Make all PDF text black */
 .pdf-mode,
 .pdf-mode * {
     color: #000000 !important;
+    box-sizing: border-box;
 }
 
+/* Shop information */
+.pdf-mode .shop-info {
+    text-align: center;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #777777 !important;
+}
+
+.pdf-mode .shop-info h1 {
+    font-size: 21px !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.pdf-mode .shop-info p {
+    font-size: 10px !important;
+    font-weight: 400 !important;
+    margin: 2px 0;
+}
+
+/* Main receipt headings */
+.pdf-mode h2 {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    margin: 0;
+}
+
+.pdf-mode h3 {
+    font-size: 10px !important;
+    font-weight: 700 !important;
+    margin: 0 0 3px;
+}
+
+/* Customer information */
+.pdf-mode .cus-info-cnt {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding: 8px 0 12px;
+    border-bottom: 1px dashed #777777;
+}
+
+.pdf-mode .cus-info-cnt .or-left,
+.pdf-mode .cus-info-cnt .or-right {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.pdf-mode .cus-info-cnt span {
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    overflow-wrap: anywhere;
+}
+
+/* Purchased items */
+.pdf-mode .recepit-items {
+    display: flex;
+    flex-direction: column;
+    gap: 9px !important;
+    padding: 12px 0 !important;
+    border-bottom: 1px dashed #777777 !important;
+}
+
+.pdf-mode .recepit-items > h2 {
+    font-size: 13px !important;
+    font-weight: 800 !important;
+    margin-bottom: 5px;
+}
+
+.pdf-mode .recepit-items li {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 6px;
+    width: 100%;
+    list-style: none;
+}
+
+.pdf-mode .recepit-items li > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.pdf-mode .recepit-items li > div span {
+    display: block;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    overflow-wrap: anywhere;
+}
+
+.pdf-mode .recepit-items li > div h3 {
+    font-size: 9px !important;
+    font-weight: 400 !important;
+    margin-top: 2px;
+}
+
+.pdf-mode .recepit-items li > span {
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    white-space: nowrap;
+}
+
+/* Total amount */
+.pdf-mode .receipt-total-area {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 5px;
+    padding: 12px 0 !important;
+    border-bottom: 1px dashed #777777 !important;
+}
+
+.pdf-mode .receipt-total-area h2 {
+    font-size: 12px !important;
+    font-weight: 700 !important;
+}
+
+.pdf-mode .receipt-total-area span {
+    font-size: 16px !important;
+    font-weight: 800 !important;
+    white-space: nowrap;
+}
+
+/* Hide action buttons in PDF */
 .pdf-mode .dp-act-btns {
     display: none !important;
 }
+
 /* ============================================= */
 
 /* Price  */
@@ -15037,6 +15254,76 @@ select option {
   grid-template-rows: 1fr;
 }
 
+.inventory-content section{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.inventory-content button:nth-child(1){
+  width: 120px;
+  height: 35px;
+  border-radius: 5px;
+  font-weight: 700;
+  font-size: 14px;
+  background-color: var(--logo-color);
+  border: none;
+  cursor: pointer;
+}
+
+.inventory-content .add-new-drink-form{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 10px;
+  background-color: var(--card-drinks-bg);
+  .andf-row{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .andf-row div{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  input{
+    height: 30px;
+    padding: 3px 5px;
+    background-color: transparent;
+    border: 2px solid var(--card-drinks-inner);
+    border-radius: 5px;
+    color: var(--card-drinks-text);
+    font-weight: 500;
+    outline: none;
+  }
+
+  h2{
+    font-size: 1.4rem;
+    font-weight: 600;
+  }
+  label{
+    color: var(--card-drinks-text);
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  button{
+    width: 120px;
+    height: 35px;
+    border-radius: 5px;
+    font-weight: 700;
+    background-color: var(--logo-color);
+    border: none;
+    cursor: pointer;
+    margin-left: auto;
+  }
+}
+
 /* Purchase Order  */
 .purchase-orders-content{
   grid-template-columns: 11fr;
@@ -15048,7 +15335,7 @@ select option {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 30PX;
+  gap: 30px;
 }
 
 .purchase-orders-content .drink-qty{
@@ -15636,6 +15923,218 @@ select option {
 }
 
 
+/* Finance */
+.finance-content{
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.finance-content section{
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.finance-content .revenue-area,
+.profit-area{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: auto;
+  padding: 10px;
+  background-color: var(--card-drinks-bg);
+}
+
+.finance-content .cntd{
+  display: flex;
+  flex-direction: row;
+}
+
+.finance-content .revenue-area .current,
+.finance-content .revenue-area .past,
+.finance-content .profit-area .current,
+.finance-content .profit-area .past{
+  width: 50%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.rev-cards{
+  width: 200px;
+  height: 100px;
+  padding: 15px;
+  border-radius: 10px !important;
+  background-color: var(--logo-color);
+  flex-direction: column;
+  display: flex;
+  justify-content: space-between;
+  span{
+    font-weight: 700;
+  }
+
+  p{
+    font-weight: 600;
+    font-size: 13px;
+    text-transform: uppercase;
+    }
+
+    h5{
+      text-transform: capitalize;
+    }
+}
+
+.finance-content .rev-cards:nth-child(4n + 1){
+  background-color: var(--accent-1);
+  color: var(--tag-pos-text);
+}
+
+.finance-content .rev-cards:nth-child(4n + 2){
+  background-color: var(--accent-2);
+  color: var(--tag-cash-text);
+}
+
+.finance-content .rev-cards:nth-child(4n + 3){
+  background-color: var(--accent-3);
+  color: var(--tag-transfer-text);
+}
+
+.finance-content .rev-cards:nth-child(4n){
+  background-color: var(--accent-4);
+  color: var(--tag-out-text);
+}
+
+.rev-cards .sales-area{
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  width: 100%;
+
+  
+}
+
+.sales-area .weekly,
+.sales-area .montly,
+.sales-area .year{
+  display: flex;
+  margin-top: 40px;
+  width: 100%;
+  flex-direction: column;
+  gap: 15px;
+} 
+
+.sales-area .current,
+.sales-area .past{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+}
+
+
+/* Notes */
+.notes-content{
+  grid-template-columns: 1fr;
+  grid-template-rows: 1fr;
+}
+
+.notes-content section{
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.add-notes-form{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  button{
+    width: 100px;
+    height: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 5px;
+    outline: none;
+    font-size: 13px;
+    border: none;
+    background: var(--accent-4);
+  }
+
+  div{
+    display: flex;
+    justify-content: space-between;
+  }
+
+
+  textarea{
+    width: 100%;
+    height: 100px;
+    resize: none;
+    border-radius: 5px;
+    padding: 5px;
+    background-color: transparent;
+    color: var(--card-drinks-text);
+    font-size: 14px;
+    border: 2px solid var(--card-drinks-line);
+  }
+}
+
+.cnt-nts{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  flex-direction: column-reverse;
+
+
+  .notes-content-cnt{
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    background-color: var(--card-drinks-inner);
+    border-radius: 10px;
+    padding: 10px;
+    height: 300px;
+    
+    p{
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--card-drinks-text);
+      text-align: left;
+    }
+    
+    .ni{
+      display: flex;
+      overflow-y: scroll;
+      width: 100%;
+      height: 100%;
+      scrollbar-width: thin;
+      scrollbar-color: transparent transparent;
+      border-radius: 0;
+    }
+    .n-btns-cnt{
+      border-top: 2px solid var(--card-drinks-line);
+      padding: 10px 0 0 0;
+      border-radius: 0;
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+    
+    
+      span {
+        font-size: 12px;
+        font-weight: 800;
+        color: var(--accent-4);
+      }
+
+      .fa-trash{
+        cursor: pointer;
+        color: var(--accent-3);
+      }
+    }
+  }
+}
 
 /* MAIN-CONTENT */
 

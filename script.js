@@ -1,7 +1,4 @@
-// <<<<<<< HEAD
-// =======
 
-// >>>>>>> 3f558d515020005bd0bca898717feb1fe6f95b38
 let navbar = document.getElementById("navbar");
 let logo = document.getElementById("logo");
 let navLink1 = document.getElementById("nav-links");
@@ -445,6 +442,18 @@ function totalCustomers() {
   cusText.innerText = cusLength;
 }
 
+let CustomersCount = {
+  month: [0]
+}
+
+function CustomersMontlyCount() {
+  let CustomerThisMonth = CustomersCount.month[0]
+  let CusMonthText = document.getElementById("cmc-text")
+  CusMonthText.textContent = CustomerThisMonth;
+}
+
+CustomersMontlyCount()
+
 totalCustomers();
 
 // Add Customers Form
@@ -453,12 +462,18 @@ document.getElementById("customer-content").addEventListener("submit", (e) => {
 
   e.preventDefault();
 
-  let cName = document.getElementById("cus-name-input").value;
+  let cName = document.getElementById("cus-name-input").value.trim();
   let cPhoneNumber = document.getElementById("cus-phone-input").value;
   let cAddress = document.getElementById("cus-address-input").value;
   let id = "CUS" + String(customersData.length + 1).padStart(3, "0");
   let rv = 0;
   let odr = 0;
+
+  let Cusns = customersData.find((c) => c.CustomerName === cName)
+  if(Cusns){
+    alert(`${cName} already exits!`)
+    return;
+  }
 
   customersData.push({
     CustomerID: id,
@@ -469,6 +484,10 @@ document.getElementById("customer-content").addEventListener("submit", (e) => {
     CutomerOrder: odr,
   });
 
+  alert(`${cName} added to Customers.`)
+
+  CustomersCount.month[0] ++;
+  CustomersMontlyCount()
   e.target.reset();
   showCustomers();
   COShowCustomers();
@@ -1024,7 +1043,20 @@ function UpdateOrdersCount() {
   let OrdLastWeek = OrdersCount.lastWeek[0]
   let OrdLastMonth = OrdersCount.lastMonth[0]
   let OrdLastYear = OrdersCount.lastYear[0]
+  
 
+  // to calculate percentage
+  let percentage;
+  if(OrdLastWeek === 0){
+    percentage = OrdThisWeek === 0 ? "0.00%" : "N/A"
+  }else{
+    let difference = OrdThisWeek - OrdLastWeek;
+    let per = (difference / OrdLastWeek) * 100;
+    let sign = per > 0 ? "+" : "";
+    percentage = `${sign}${per.toFixed(2)}%`
+  }
+  let perT = document.getElementById("ord-per");
+  perT.textContent = percentage;
   let OrdersCntTodayText = document.getElementById("ord-cnt-tdd-ord");
   let OrdersCntMonthText = document.getElementById("ord-cnt-mth-ord");
   let OrdersCntYearText = document.getElementById("ord-cnt-yr-ord");
@@ -1064,6 +1096,22 @@ function totalEarning() {
   let revLastMonth = RevenueCount.lastMonth[0];
   let revLastYear = RevenueCount.lastYear[0];
   
+
+
+    // to calculate percentage
+  let percentage;
+  if(revLastWeek === 0){
+    percentage = revThisWeek === 0 ? "0.00%" : "N/A"
+  }else{
+    let difference = revThisWeek - revLastWeek;
+    let per = (difference / revLastWeek) * 100;
+    let sign = per > 0 ? "+" : "";
+    percentage = `${sign}${per.toFixed(2)}%`
+  }
+
+
+ let perT = document.getElementById("rev-per");
+  perT.textContent = percentage;
   let rvToday = document.getElementById("rev-rev-ttd");
   let rvYesterday = document.getElementById("rev-rev-yst");
   let rvThisWeek = document.getElementById("rev-rev-twk");
@@ -1097,7 +1145,9 @@ function UpdateProfits() {
   let profitsLastWeek = ProfitCount.lastWeek[0];
   let profitsLastMonth = ProfitCount.lastMonth[0];
   let profitsLastYear = ProfitCount.lastYear[0];
-  
+
+
+
   let prfToday = document.getElementById("prf-prf-ttd");
   let prfYesterday = document.getElementById("prf-prf-yst");
   let prfThisWeek = document.getElementById("prf-prf-twk");
@@ -1131,8 +1181,21 @@ function updateSalesCrates() {
   let slLastWeek = SalesCount.lastWeek[0];
   let slLastMonth = SalesCount.lastMonth[0];
   let slLastYear = SalesCount.lastYear[0];
-  
 
+
+    // to calculate percentage
+  let percentage;
+  if(slLastWeek === 0){
+    percentage = slThisWeek === 0 ? "0.00%" : "N/A"
+  }else{
+    let difference = slThisWeek - slLastWeek;
+    let per = (difference / slLastWeek) * 100;
+    let sign = per > 0 ? "+" : "";
+    percentage = `${sign}${per.toFixed(2)}%`
+  }
+  
+   let perT = document.getElementById("sal-per");
+  perT.textContent = percentage;
   let finThisWeek = document.getElementById("fin-sl-twk");
   let finLastWeek = document.getElementById("fin-sl-lwk");
   let finThisMonth = document.getElementById("fin-sl-tmth");
@@ -1758,7 +1821,20 @@ function updatePurchasedCrates() {
   let PurLastMonth = PurchasesCount.lastMonth[0];
   let PurLastYear = PurchasesCount.lastYear[0];
   
+      // to calculate percentage
+  let percentage;
+  if(PurLastWeek === 0){
+    percentage = PurThisWeek === 0 ? "0.00%" : "N/A"
+  }else{
+    let difference = PurThisWeek - PurLastWeek;
+    let per = (difference / PurLastWeek) * 100;
+    let sign = per > 0 ? "+" : "";
+    percentage = `${sign}${per.toFixed(2)}%`
+  }
+// fix the 
 
+ let perT = document.getElementById("pur-per");
+  perT.textContent = percentage;
   let finThisWeek = document.getElementById("fin-pur-twk");
   let finLastWeek = document.getElementById("fin-pur-lwk");
   let finThisMonth = document.getElementById("fin-pur-tmth");
@@ -2030,12 +2106,12 @@ const SalesChart = new Chart(document.getElementById("salesChart"), {
       x: {
         grid: { display: false },
         border: { display: false },
-        ticks: { display: false },
+        ticks: { display: true, color: colr("card-revenue-muted"), padding: 10 },
       },
       y: {
         grid: { color: colr("card-revenue-line") },
         border: { display: false },
-        ticks: {display: true,color: colr("card-revenue-muted"),padding: 10,callback: function (value) {return value + " Cts" }},
+        ticks: {display: true,color: colr("card-revenue-muted"),padding: 10,callback: function (value) {return value + " Crates" }},
       },
     },
     plugins: {
@@ -2193,6 +2269,7 @@ function showNoteinNotesCnt(){
   `
   <div class="notes-content-cnt">
                         <div class="ni">
+                            <span>${n.id}</span>
                             <p>${n.message}</p>
                         </div>
                         <div class="n-btns-cnt">
@@ -2222,6 +2299,8 @@ function addNewNote(){
     timeInfo: currentTime
   })
 
+  alert("Note added.")
+
   let mInput = document.getElementById("add-note-ta")
   mInput.value = " ";
 
@@ -2247,14 +2326,15 @@ function showNoteinDashboardCnt() {
   `).join("")
 }
 
-  showNoteinNotesCnt()
-  showNoteinDashboardCnt()
+showNoteinNotesCnt()
+showNoteinDashboardCnt()
 
 function deleteNote(id){
   notes = notes.filter((n) => {
     return n.id !== id
   });
 
+  alert(`Deleted note ${id}`)
   showNoteinNotesCnt()
   showNoteinDashboardCnt()
 }
@@ -2402,6 +2482,9 @@ function checkForNewMonth() {
     ProfitCount.lastMonth[0] = ProfitCount.thisMonth[0]
     ProfitCount.thisMonth[0] = 0
     UpdateProfits()
+    //Resetting the customers count for the month
+    CustomersCount.month[0] = 0;
+    CustomersMontlyCount()
     alert("New month!!")
 
     localStorage.setItem("lastResetMonth", currentMonth);
@@ -2497,23 +2580,68 @@ checkForNewYear()
 // it'll ask for passwords, so that anyone cannot just go there and look at sensitive information, like finance, customers, and orders.
 const manageAccountForm = document.getElementById("signInForm");
 const manageAccountFormInnerHtml = manageAccountForm.innerHTML;
-let isLoggedin = true; // I made it true here so i won't have to login everytime
-UserData = {
-  name: "Emmanuel",
-  pasword: "a",
-};
+let isLoggedin = false; // I made it true here so i won't have to login everytime
+let UserData = [
+  {
+    name: "Emmanuel",
+    pasword: "e",
+  },
+  {
+    name: "Juilet",
+    pasword: "j"
+  },
+  {
+    name: "Victor",
+    pasword: "v"
+  },
+  {
+    name: "Stephen",
+    pasword: "s"
+  },
+  {
+    name: "Emmanuella",
+    pasword: "e"
+  },
+  {
+    name: "Faith",
+    pasword: "g"
+  },
+  {
+    name: "Williams",
+    pasword: "w"
+  },
+
+ 
+];
 
 console.log(isLoggedin);
-
+let nm;
 manageAccountForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
   const nameEntry = document.getElementById("SignInInputName").value.trim();
   const passwordEntry = document.getElementById("SignInInputPassword").value;
   const message = document.getElementById("signInMessage");
-  if (nameEntry == UserData.name && passwordEntry == UserData.pasword) {
+  //=========
+  let findName = UserData.find((u) => u.name === nameEntry)
+  if(!findName){
+    message.textContent = `${nameEntry} is not a User`;
+    message.style.color = "red";
+    manageAccountForm.reset();
+    return;
+  }
+
+  if(findName.pasword != passwordEntry){
+    message.textContent = `Incorrect password!`;
+    message.style.color = "red";
+    manageAccountForm.reset();
+    return;
+  }
+
+  if(findName.pasword === passwordEntry){
     message.textContent = `Signed in Successfully as ${nameEntry}`;
     message.style.color = "green";
+    nm = String(findName.name);
     manageAccountForm.reset();
     setTimeout(() => {
       manageAccountForm.innerHTML = ``;
@@ -2522,13 +2650,9 @@ manageAccountForm.addEventListener("submit", (e) => {
     document.getElementById("logOutBtn").style.display = "inline-block";
     isLoggedin = true;
     UsernamendRole();
-  } else {
-    message.textContent = "Name or Password incorrect, try again!!";
-    message.style.color = "red";
-    manageAccountForm.reset();
   }
 
-  console.log(isLoggedin);
+  //==========  
 });
 
 function logOut() {
@@ -2539,6 +2663,7 @@ function logOut() {
 }
 
 const usernametext = document.getElementById("usrnm");
+const UsernameTextinDashboard = document.getElementById("user-name-text-dashboard");
 const usernameRole = document.getElementById("usrle");
 const purCnt = document.getElementById("purchase-orders-content");
 const finCnt = document.getElementById("finance-content");
@@ -2549,7 +2674,8 @@ const finCntInnerHtml = finCnt.innerHTML;
 
 function UsernamendRole() {
   if (isLoggedin) {
-    usernametext.textContent = UserData.name;
+    usernametext.textContent = nm;
+    UsernameTextinDashboard.textContent = nm;
     usernameRole.textContent = "Admin";
     purCnt.innerHTML = purCntInnerHtml;
     finCnt.innerHTML = finCntInnerHtml;
@@ -2559,6 +2685,7 @@ function UsernamendRole() {
     PurchaseList(); //Also this code
   } else {
     usernametext.textContent = "Guest";
+    UsernameTextinDashboard.textContent = "Guest"
     usernameRole.textContent = "guest";
     finCnt.innerHTML = `<h2>Login to view this page</h2>`;
     purCnt.innerHTML = `<h2>Login to view this page</h2>`;

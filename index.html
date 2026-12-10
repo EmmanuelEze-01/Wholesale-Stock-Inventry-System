@@ -74,7 +74,7 @@
 
                     <div class="box-1">
                         <div class="box-1-txt">
-                            <p>Hi, <span>Emmanuel</span></p>
+                            <p>Hi, <span id="user-name-text-dashboard">Emmanuel</span></p>
                             <p id="dateDisplay">Wednesday, 6 May 2026</p>
                         </div>
 
@@ -84,7 +84,7 @@
                             <span class="b1s-dir">
                                 <span class="n1">
                                      <i class="fa-solid fa-arrow-trend-up"></i>
-                                    <span>+30.15%</span>
+                                    <span id="rev-per">+30.15%</span>
                                 </span>
                             </span>
                             
@@ -102,7 +102,7 @@
                         <p class="dis">Total Orders</p>
                         <p class="nbr" id="dash-order-ttd-text">148</p>
                         <div class="n0a-89k">
-                            <span class="di-rp"> <i class="fa-solid fa-arrow-trend-up"></i> +20.15%</span>
+                            <span class="di-rp"> <i class="fa-solid fa-arrow-trend-up"></i> <p id="ord-per">+20.15%</p></span>
                             <span class="tmefr">from this week</span>
                         </div>
                     </div>
@@ -112,7 +112,7 @@
                         <p class="dis">Total Sales</p>
                         <p class="nbr" id="dashcnttotalsalestext">3835</p>
                         <div class="n0a-89k">
-                            <span class="di-rp"> <i class="fa-solid fa-arrow-trend-up"></i> +45.15%</span>
+                            <span class="di-rp"> <i class="fa-solid fa-arrow-trend-up"></i> <p id="sal-per">+45.15%</p></span>
                             <span class="tmefr">from this week</span>
                         </div>
                     </div>
@@ -122,7 +122,7 @@
                         <p class="dis">Total Purchase</p>
                         <p class="nbr" id="dashcnttotalpurchasetext">3500</p>
                         <div class="n0a-89k">
-                            <span class="di-rp"> <i class="fa-solid fa-arrow-trend-up"></i> +40.15%</span>
+                            <span class="di-rp"> <i class="fa-solid fa-arrow-trend-up"></i> <p id="pur-per">+40.15%</p></span>
                             <span class="tmefr">from this week</span>
                         </div>
                     </div>
@@ -696,7 +696,7 @@
                                 <input type="number" id="add-drink-drink-sp-three-input">
                             </div>                            
                         </div>
-                        <button><i class="fa-plus fa-solid" onclick="AddDrinks()"></i>Add Drink</button>
+                        <button onclick="AddDrinks()"><i class="fa-plus fa-solid"></i>Add Drink</button>
                     </div>
                     <div class="order-table">
                         <div class="orders-info">
@@ -1104,7 +1104,7 @@
                             <p>Total Customers</p>
                         </div>
                         <div class="card">
-                            <span>32</span>
+                            <span id="cmc-text">0</span>
                             <p>New this Month</p>
                         </div>
                         <div class="card">

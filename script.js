@@ -1,4 +1,3 @@
-
 let navbar = document.getElementById("navbar");
 let logo = document.getElementById("logo");
 let navLink1 = document.getElementById("nav-links");
@@ -52,7 +51,7 @@ increaseNavbarWidth();
 navbar.addEventListener("mouseenter", increaseNavbarWidth);
 navbar.addEventListener("mouseleave", decreaseNavbarWidth);
 
-function displayDateinDashboard(){
+function displayDateinDashboard() {
   const now = new Date();
 
   const dayName = now.toLocaleDateString("en-US", { weekday: "short" });
@@ -64,7 +63,7 @@ function displayDateinDashboard(){
   todayDateText = `${dayName}, ${daynum} ${monthName} ${year}`;
   dateDisplay.textContent = todayDateText;
 }
-displayDateinDashboard()
+displayDateinDashboard();
 
 // this javascript file contains the code for the navbar hover effect
 // that makes it increase the width by 250px from 50px.
@@ -103,10 +102,9 @@ function switchMainContent(link, container) {
     containerName.textContent = "Manage Account";
   } else if (link == ".customer-link") {
     containerName.textContent = "Customers";
-  }else if (link == ".note-link") {
+  } else if (link == ".note-link") {
     containerName.textContent = "Notes";
-  } 
-  else {
+  } else {
     containerName.textContent = "Create Order";
   }
 
@@ -371,7 +369,7 @@ function savePrice(id) {
   product.secondPrice = price2;
   product.thridPrice = price3;
   product.costPrice = costPrice;
-  console.log(product);
+  // console.log(product);
 
   // Refresh the product display
   showPrices();
@@ -443,16 +441,16 @@ function totalCustomers() {
 }
 
 let CustomersCount = {
-  month: [0]
-}
+  month: [0],
+};
 
 function CustomersMontlyCount() {
-  let CustomerThisMonth = CustomersCount.month[0]
-  let CusMonthText = document.getElementById("cmc-text")
+  let CustomerThisMonth = CustomersCount.month[0];
+  let CusMonthText = document.getElementById("cmc-text");
   CusMonthText.textContent = CustomerThisMonth;
 }
 
-CustomersMontlyCount()
+CustomersMontlyCount();
 
 totalCustomers();
 
@@ -469,9 +467,9 @@ document.getElementById("customer-content").addEventListener("submit", (e) => {
   let rv = 0;
   let odr = 0;
 
-  let Cusns = customersData.find((c) => c.CustomerName === cName)
-  if(Cusns){
-    alert(`${cName} already exits!`)
+  let Cusns = customersData.find((c) => c.CustomerName === cName);
+  if (Cusns) {
+    alert(`${cName} already exits!`);
     return;
   }
 
@@ -484,14 +482,14 @@ document.getElementById("customer-content").addEventListener("submit", (e) => {
     CutomerOrder: odr,
   });
 
-  alert(`${cName} added to Customers.`)
+  alert(`${cName} added to Customers.`);
 
-  CustomersCount.month[0] ++;
-  CustomersMontlyCount()
+  CustomersCount.month[0]++;
+  CustomersMontlyCount();
   e.target.reset();
   showCustomers();
   COShowCustomers();
-  console.log(customersData);
+  // console.log(customersData);
   totalCustomers();
 });
 
@@ -605,8 +603,8 @@ let OrdersCount = {
   yesterday: [0],
   lastWeek: [0],
   lastMonth: [0],
-  lastYear: [0]
-}
+  lastYear: [0],
+};
 
 let SalesCount = {
   today: [0],
@@ -616,8 +614,8 @@ let SalesCount = {
   yesterday: [0],
   lastWeek: [0],
   lastMonth: [0],
-  lastYear: [0]
-}
+  lastYear: [0],
+};
 
 let PurchasesCount = {
   today: [0],
@@ -627,8 +625,8 @@ let PurchasesCount = {
   yesterday: [0],
   lastWeek: [0],
   lastMonth: [0],
-  lastYear: [0]
-}
+  lastYear: [0],
+};
 
 let RevenueCount = {
   today: [0],
@@ -638,8 +636,8 @@ let RevenueCount = {
   yesterday: [0],
   lastWeek: [0],
   lastMonth: [0],
-  lastYear: [0]
-}
+  lastYear: [0],
+};
 
 let ProfitCount = {
   today: [0],
@@ -649,11 +647,8 @@ let ProfitCount = {
   yesterday: [0],
   lastWeek: [0],
   lastMonth: [0],
-  lastYear: [0]
-}
-
-
-
+  lastYear: [0],
+};
 
 function CreateOrder() {
   let cusSelctor = document.getElementsByClassName("sc-select")[0].value;
@@ -682,7 +677,7 @@ function CreateOrder() {
 
   //  the actual customer name
   let Csname = csFinder.CustomerName;
-  console.log(Csname);
+  // console.log(Csname);
 
   // Order button
   let ordBtn = document.getElementById("create-order-btn");
@@ -690,7 +685,7 @@ function CreateOrder() {
   //creating order ID
   let oID = "ORD" + "-" + String(OrderData.length + 1).padStart(13, "0");
 
-  console.log(oID);
+  // console.log(oID);
   // alert(
   //   `Cutomer name: ${cusSelctor}, Payment Method: ${Pmth}, Drink name: ${DnkNme}, Drink Price: ${DnkPri}, Drink Qty: ${DnkQty}, Extra Item: ${Xtritem}, Amount: ${Xtramnt}`,
   // );
@@ -738,7 +733,7 @@ function CreateOrder() {
   btn.forEach((b) => {
     b.disabled = false;
   });
-  console.log(currentOrder);
+  // console.log(currentOrder);
   ordBtn.disabled = true;
   showCurrentOrdersList();
   showTotalinCurrentOrders();
@@ -784,7 +779,7 @@ function addDrinktoCurrentOrder() {
     return;
   }
 
-  console.log(oItemId);
+  // console.log(oItemId);
   // alert(`Added ${DnkQty} Crates of ${DnkNme} to cart at ${DnkPri} per crate`);
 
   currentOrder[0].item.push({
@@ -799,7 +794,7 @@ function addDrinktoCurrentOrder() {
 
   let dty = document.getElementsByClassName("dk-qnty")[0];
   dty.value = " ";
-  console.log(currentOrder);
+  // console.log(currentOrder);
   showCurrentOrdersList();
   showTotalinCurrentOrders();
 }
@@ -826,7 +821,7 @@ function addExtratoCurrentOrder() {
     },
   });
 
-  console.log(currentOrder);
+  // console.log(currentOrder);
   let extri = document.getElementsByClassName("extra-input")[0];
   let xtraty = document.getElementsByClassName("extra-input-prc")[0];
   extri.value = " ";
@@ -927,12 +922,13 @@ function ConfirmCurrentOrder() {
   generateReceipt(newOrder.id, "print");
 
   alert("Sales Made, Thank you!");
-  console.log(OrderData);
+  // console.log(OrderData);
 
   let totalSalesCrate = currentOrder[0].item.reduce(
-    (sum, c) => sum + Number(c.qty),0
-  )
-  
+    (sum, c) => sum + Number(c.qty),
+    0,
+  );
+
   //Update ordersNum
   OrdersCount.today[0]++;
   OrdersCount.thisWeek[0]++;
@@ -940,10 +936,10 @@ function ConfirmCurrentOrder() {
   OrdersCount.thisyear[0]++;
 
   //Update SalesNum
-  SalesCount.today[0]+= totalSalesCrate;
-  SalesCount.thisWeek[0]+= totalSalesCrate;
-  SalesCount.thisMonth[0]+= totalSalesCrate;
-  SalesCount.thisyear[0]+= totalSalesCrate;
+  SalesCount.today[0] += totalSalesCrate;
+  SalesCount.thisWeek[0] += totalSalesCrate;
+  SalesCount.thisMonth[0] += totalSalesCrate;
+  SalesCount.thisyear[0] += totalSalesCrate;
 
   // Order button
   let ordBtn = document.getElementById("create-order-btn");
@@ -971,9 +967,9 @@ function ConfirmCurrentOrder() {
   );
   CusData.CutomerOrder += 1;
   showCustomers();
-  console.log(
-    `Customer revenue: ${CusData.CutomerRevenue} Customer Orders${CusData.CutomerOrder}`,
-  );
+  // console.log(
+  //   `Customer revenue: ${CusData.CutomerRevenue} Customer Orders${CusData.CutomerOrder}`,
+  // );
 
   // removing the Items from the inventory and updating the inventory
   currentOrder[0].item.forEach((d) => {
@@ -982,15 +978,13 @@ function ConfirmCurrentOrder() {
     Dnme.amountAvailable -= d.qty;
   });
 
-  let totalOrdersAmt = currentOrder[0].item.reduce(
-    (sum, t) => sum + t.tt(),
-  0,)
+  let totalOrdersAmt = currentOrder[0].item.reduce((sum, t) => sum + t.tt(), 0);
 
   //Update RevenueNum
-  RevenueCount.today[0]+= totalOrdersAmt;
-  RevenueCount.thisWeek[0]+= totalOrdersAmt;
-  RevenueCount.thisMonth[0]+= totalOrdersAmt;
-  RevenueCount.thisyear[0]+= totalOrdersAmt;
+  RevenueCount.today[0] += totalOrdersAmt;
+  RevenueCount.thisWeek[0] += totalOrdersAmt;
+  RevenueCount.thisMonth[0] += totalOrdersAmt;
+  RevenueCount.thisyear[0] += totalOrdersAmt;
 
   const Dprofit = currentOrder[0].item.reduce((totalProfit, item) => {
     const drink = DrinkData.find((d) => d.name === item.itemName);
@@ -1002,22 +996,23 @@ function ConfirmCurrentOrder() {
   }, 0);
 
   //Update ProfitNum
-  ProfitCount.today[0]+= Dprofit;
-  ProfitCount.thisWeek[0]+= Dprofit;
-  ProfitCount.thisMonth[0]+= Dprofit;
-  ProfitCount.thisyear[0]+= Dprofit;
-  console.log(ProfitCount)
-// NOW ADD A FUNCTION JUST LIKE UPDATEORDERSCOUNT OR UPDATESALES COUNT, SO YOU'LL DISPLAY THE PROFIT IN THE FINANCES SECTION.
+  ProfitCount.today[0] += Dprofit;
+  ProfitCount.thisWeek[0] += Dprofit;
+  ProfitCount.thisMonth[0] += Dprofit;
+  ProfitCount.thisyear[0] += Dprofit;
+  // console.log(ProfitCount);
+  // NOW ADD A FUNCTION JUST LIKE UPDATEORDERSCOUNT OR UPDATESALES COUNT, SO YOU'LL DISPLAY THE PROFIT IN THE FINANCES SECTION.
 
-  console.log(`Total profit for this order: ₦${Dprofit.toLocaleString("en-US")}`);
+  // console.log(
+  //   `Total profit for this order: ₦${Dprofit.toLocaleString("en-US")}`,
+  // );
 
-
-  console.log(`Total crate(s) sold: ${totalSalesCrate}`)
-  updateRevenueChart(totalOrdersAmt) 
-  updateSalesChart(totalSalesCrate)
-  updateOrdersChart(1)
+  // console.log(`Total crate(s) sold: ${totalSalesCrate}`);
+  updateRevenueChart(totalOrdersAmt);
+  updateSalesChart(totalSalesCrate);
+  updateOrdersChart(1);
   showInventoryItems();
-  console.log(DrinkData);
+  // console.log(DrinkData);
 
   currentOrder = [];
   showOrdersListinDashboardCnt();
@@ -1027,7 +1022,7 @@ function ConfirmCurrentOrder() {
   updateSalesCrates();
   UpdateOrdersCount();
   totalEarning();
-  UpdateProfits()
+  UpdateProfits();
   CheckLowStock();
   CheckDrinks();
 }
@@ -1039,21 +1034,20 @@ function UpdateOrdersCount() {
   let OrdThisWeek = OrdersCount.thisWeek[0];
   let OrdThisMonth = OrdersCount.thisMonth[0];
   let OrdThisYear = OrdersCount.thisyear[0];
-  let OrdYesterday = OrdersCount.yesterday[0]
-  let OrdLastWeek = OrdersCount.lastWeek[0]
-  let OrdLastMonth = OrdersCount.lastMonth[0]
-  let OrdLastYear = OrdersCount.lastYear[0]
-  
+  let OrdYesterday = OrdersCount.yesterday[0];
+  let OrdLastWeek = OrdersCount.lastWeek[0];
+  let OrdLastMonth = OrdersCount.lastMonth[0];
+  let OrdLastYear = OrdersCount.lastYear[0];
 
   // to calculate percentage
   let percentage;
-  if(OrdLastWeek === 0){
-    percentage = OrdThisWeek === 0 ? "0.00%" : "N/A"
-  }else{
+  if (OrdLastWeek === 0) {
+    percentage = OrdThisWeek === 0 ? "0.00%" : "N/A";
+  } else {
     let difference = OrdThisWeek - OrdLastWeek;
     let per = (difference / OrdLastWeek) * 100;
     let sign = per > 0 ? "+" : "";
-    percentage = `${sign}${per.toFixed(2)}%`
+    percentage = `${sign}${per.toFixed(2)}%`;
   }
   let perT = document.getElementById("ord-per");
   perT.textContent = percentage;
@@ -1084,8 +1078,6 @@ function UpdateOrdersCount() {
 
 UpdateOrdersCount();
 
-
-
 function totalEarning() {
   let revToday = RevenueCount.today[0];
   let revYesterday = RevenueCount.yesterday[0];
@@ -1095,22 +1087,19 @@ function totalEarning() {
   let revLastWeek = RevenueCount.lastWeek[0];
   let revLastMonth = RevenueCount.lastMonth[0];
   let revLastYear = RevenueCount.lastYear[0];
-  
 
-
-    // to calculate percentage
+  // to calculate percentage
   let percentage;
-  if(revLastWeek === 0){
-    percentage = revThisWeek === 0 ? "0.00%" : "N/A"
-  }else{
+  if (revLastWeek === 0) {
+    percentage = revThisWeek === 0 ? "0.00%" : "N/A";
+  } else {
     let difference = revThisWeek - revLastWeek;
     let per = (difference / revLastWeek) * 100;
     let sign = per > 0 ? "+" : "";
-    percentage = `${sign}${per.toFixed(2)}%`
+    percentage = `${sign}${per.toFixed(2)}%`;
   }
 
-
- let perT = document.getElementById("rev-per");
+  let perT = document.getElementById("rev-per");
   perT.textContent = percentage;
   let rvToday = document.getElementById("rev-rev-ttd");
   let rvYesterday = document.getElementById("rev-rev-yst");
@@ -1123,17 +1112,16 @@ function totalEarning() {
   let totalEarningText = document.getElementById("revText");
 
   totalEarningText.textContent = `₦ ${revThisWeek.toLocaleString("en-US")}`;
-  
 
-  rvToday.textContent = `₦ ${revToday.toLocaleString("en-US")}`
-  rvThisWeek.textContent = `₦ ${revThisWeek.toLocaleString("en-US")}`
-  rvThisMonth.textContent = `₦ ${revThisMonth.toLocaleString("en-US")}`
-  rvThisYear.textContent = `₦ ${revThisYear.toLocaleString("en-US")}`
-  
-  rvYesterday.textContent = `₦ ${revYesterday.toLocaleString("en-US")}`
-  rvLastWeek.textContent = `₦ ${revLastWeek.toLocaleString("en-US")}`
-  rvLastMonth.textContent = `₦ ${revLastMonth.toLocaleString("en-US")}`
-  rvLastYear.textContent = `₦ ${revLastYear.toLocaleString("en-US")}`  
+  rvToday.textContent = `₦ ${revToday.toLocaleString("en-US")}`;
+  rvThisWeek.textContent = `₦ ${revThisWeek.toLocaleString("en-US")}`;
+  rvThisMonth.textContent = `₦ ${revThisMonth.toLocaleString("en-US")}`;
+  rvThisYear.textContent = `₦ ${revThisYear.toLocaleString("en-US")}`;
+
+  rvYesterday.textContent = `₦ ${revYesterday.toLocaleString("en-US")}`;
+  rvLastWeek.textContent = `₦ ${revLastWeek.toLocaleString("en-US")}`;
+  rvLastMonth.textContent = `₦ ${revLastMonth.toLocaleString("en-US")}`;
+  rvLastYear.textContent = `₦ ${revLastYear.toLocaleString("en-US")}`;
 }
 
 function UpdateProfits() {
@@ -1146,8 +1134,6 @@ function UpdateProfits() {
   let profitsLastMonth = ProfitCount.lastMonth[0];
   let profitsLastYear = ProfitCount.lastYear[0];
 
-
-
   let prfToday = document.getElementById("prf-prf-ttd");
   let prfYesterday = document.getElementById("prf-prf-yst");
   let prfThisWeek = document.getElementById("prf-prf-twk");
@@ -1155,21 +1141,20 @@ function UpdateProfits() {
   let prfThisMonth = document.getElementById("prf-prf-tmth");
   let prfLastMonth = document.getElementById("prf-prf-lmth");
   let prfThisYear = document.getElementById("prf-prf-tyr");
-  let prfLastYear = document.getElementById("prf-prf-lyr");  
+  let prfLastYear = document.getElementById("prf-prf-lyr");
 
+  prfToday.textContent = `₦ ${profitsToday.toLocaleString("en-US")}`;
+  prfThisWeek.textContent = `₦ ${profitsThisWeek.toLocaleString("en-US")}`;
+  prfThisMonth.textContent = `₦ ${profitsThisMonth.toLocaleString("en-US")}`;
+  prfThisYear.textContent = `₦ ${profitsThisYear.toLocaleString("en-US")}`;
 
-  prfToday.textContent = `₦ ${profitsToday.toLocaleString("en-US")}`
-  prfThisWeek.textContent = `₦ ${profitsThisWeek.toLocaleString("en-US")}`
-  prfThisMonth.textContent = `₦ ${profitsThisMonth.toLocaleString("en-US")}`
-  prfThisYear.textContent = `₦ ${profitsThisYear.toLocaleString("en-US")}`
-  
-  prfYesterday.textContent = `₦ ${profitsYesterday.toLocaleString("en-US")}`
-  prfLastWeek.textContent = `₦ ${profitsLastWeek.toLocaleString("en-US")}`
-  prfLastMonth.textContent = `₦ ${profitsLastMonth.toLocaleString("en-US")}`
-  prfLastYear.textContent = `₦ ${profitsLastYear.toLocaleString("en-US")}`  
+  prfYesterday.textContent = `₦ ${profitsYesterday.toLocaleString("en-US")}`;
+  prfLastWeek.textContent = `₦ ${profitsLastWeek.toLocaleString("en-US")}`;
+  prfLastMonth.textContent = `₦ ${profitsLastMonth.toLocaleString("en-US")}`;
+  prfLastYear.textContent = `₦ ${profitsLastYear.toLocaleString("en-US")}`;
 }
 
-UpdateProfits()
+UpdateProfits();
 totalEarning();
 
 function updateSalesCrates() {
@@ -1182,19 +1167,18 @@ function updateSalesCrates() {
   let slLastMonth = SalesCount.lastMonth[0];
   let slLastYear = SalesCount.lastYear[0];
 
-
-    // to calculate percentage
+  // to calculate percentage
   let percentage;
-  if(slLastWeek === 0){
-    percentage = slThisWeek === 0 ? "0.00%" : "N/A"
-  }else{
+  if (slLastWeek === 0) {
+    percentage = slThisWeek === 0 ? "0.00%" : "N/A";
+  } else {
     let difference = slThisWeek - slLastWeek;
     let per = (difference / slLastWeek) * 100;
     let sign = per > 0 ? "+" : "";
-    percentage = `${sign}${per.toFixed(2)}%`
+    percentage = `${sign}${per.toFixed(2)}%`;
   }
-  
-   let perT = document.getElementById("sal-per");
+
+  let perT = document.getElementById("sal-per");
   perT.textContent = percentage;
   let finThisWeek = document.getElementById("fin-sl-twk");
   let finLastWeek = document.getElementById("fin-sl-lwk");
@@ -1205,13 +1189,13 @@ function updateSalesCrates() {
   let totalSalesText = document.getElementById("dashcnttotalsalestext");
   totalSalesText.textContent = slThisWeek;
 
-  finThisWeek.textContent = `${slThisWeek} Crates`
-  finThisMonth.textContent = `${slThisMonth} Crates`
-  finThisYear.textContent = `${slThisYear} Crates`
+  finThisWeek.textContent = `${slThisWeek} Crates`;
+  finThisMonth.textContent = `${slThisMonth} Crates`;
+  finThisYear.textContent = `${slThisYear} Crates`;
 
-  finLastWeek.textContent = `${slLastWeek} Crates`
-  finLastMonth.textContent = `${slLastMonth} Crates`
-  finLastYear.textContent = `${slLastYear} Crates`
+  finLastWeek.textContent = `${slLastWeek} Crates`;
+  finLastMonth.textContent = `${slLastMonth} Crates`;
+  finLastYear.textContent = `${slLastYear} Crates`;
 }
 
 updateSalesCrates();
@@ -1396,6 +1380,11 @@ async function receiptPDF(action, id) {
 
     // Apply PDF-only styling.
     receipt.classList.add("pdf-mode");
+    // Temporarily give the receipt a definite layout width.
+    receipt.style.width = "74mm";
+    receipt.style.height = "auto";
+    receipt.style.minHeight = "0";
+    receipt.style.position = "relative";
 
     // Wait for fonts to finish loading.
     if (document.fonts) {
@@ -1452,6 +1441,33 @@ async function receiptPDF(action, id) {
       .from(receipt);
 
     const canvas = await worker.toCanvas().get("canvas");
+    // console.log("Receipt rect:", receipt.getBoundingClientRect());
+
+    // console.log("Receipt parent:", receipt.parentElement);
+
+    // console.log(
+    //   "Parent height:",
+    //   receipt.parentElement.getBoundingClientRect().height,
+    // );
+
+    // console.log("Receipt computed height:", getComputedStyle(receipt).height);
+
+    // console.log("Receipt children:", receipt.children.length);
+    // console.log("Receipt display:", getComputedStyle(receipt).display);
+    // console.log("Receipt visibility:", getComputedStyle(receipt).visibility);
+    // console.log("Receipt position:", receipt.getBoundingClientRect());
+    // console.log("Receipt offset height:", receipt.offsetHeight);
+    // console.log(
+    //   "Overlay top:",
+    //   getComputedStyle(document.getElementById("overlay")).top,
+    // );
+    // console.log("Receipt height:", receipt.scrollHeight);
+    // console.log("Canvas height:", canvas.height);
+    // console.log("Canvas width:", canvas.width);
+    // console.log(
+    //   "Receipt items:",
+    //   receipt.querySelectorAll(".recepit-items li").length,
+    // );
 
     // Calculate the actual receipt height.
     const pageWidth = 80;
@@ -1500,6 +1516,11 @@ async function receiptPDF(action, id) {
   } finally {
     // Restore the original website styling.
     receipt.classList.remove("pdf-mode");
+
+    receipt.style.width = "";
+    receipt.style.height = "";
+    receipt.style.minHeight = "";
+    receipt.style.position = "";
   }
 }
 
@@ -1696,16 +1717,18 @@ function confirmPurchase() {
   });
 
   //Getting the total Crates
-  let ttlPurchase = currentPurchaseOrder[0].item.reduce((sum, i) => sum + Number(i.amt), 0)
-  
+  let ttlPurchase = currentPurchaseOrder[0].item.reduce(
+    (sum, i) => sum + Number(i.amt),
+    0,
+  );
+
   //Update SalesNum
-  PurchasesCount.today[0]+= ttlPurchase;
-  PurchasesCount.thisWeek[0]+= ttlPurchase;
-  PurchasesCount.thisMonth[0]+= ttlPurchase;
-  PurchasesCount.thisyear[0]+= ttlPurchase;
+  PurchasesCount.today[0] += ttlPurchase;
+  PurchasesCount.thisWeek[0] += ttlPurchase;
+  PurchasesCount.thisMonth[0] += ttlPurchase;
+  PurchasesCount.thisyear[0] += ttlPurchase;
   updatePurchasedCrates();
 
-  
   showInventoryItems();
   alert("Items added to Inventory!");
 
@@ -1820,20 +1843,20 @@ function updatePurchasedCrates() {
   let PurLastWeek = PurchasesCount.lastWeek[0];
   let PurLastMonth = PurchasesCount.lastMonth[0];
   let PurLastYear = PurchasesCount.lastYear[0];
-  
-      // to calculate percentage
+
+  // to calculate percentage
   let percentage;
-  if(PurLastWeek === 0){
-    percentage = PurThisWeek === 0 ? "0.00%" : "N/A"
-  }else{
+  if (PurLastWeek === 0) {
+    percentage = PurThisWeek === 0 ? "0.00%" : "N/A";
+  } else {
     let difference = PurThisWeek - PurLastWeek;
     let per = (difference / PurLastWeek) * 100;
     let sign = per > 0 ? "+" : "";
-    percentage = `${sign}${per.toFixed(2)}%`
+    percentage = `${sign}${per.toFixed(2)}%`;
   }
-// fix the 
+  // fix the
 
- let perT = document.getElementById("pur-per");
+  let perT = document.getElementById("pur-per");
   perT.textContent = percentage;
   let finThisWeek = document.getElementById("fin-pur-twk");
   let finLastWeek = document.getElementById("fin-pur-lwk");
@@ -1843,14 +1866,14 @@ function updatePurchasedCrates() {
   let finLastYear = document.getElementById("fin-pur-lyr");
   let totalpurchaseText = document.getElementById("dashcnttotalpurchasetext");
   totalpurchaseText.textContent = PurThisWeek;
-  
-  finThisWeek.textContent = `${PurThisWeek} Crates`
-  finThisMonth.textContent = `${PurThisMonth} Crates`
-  finThisYear.textContent = `${PurThisYear} Crates`
 
-  finLastWeek.textContent = `${PurLastWeek} Crates`
-  finLastMonth.textContent = `${PurLastMonth} Crates`
-  finLastYear.textContent = `${PurLastYear} Crates`
+  finThisWeek.textContent = `${PurThisWeek} Crates`;
+  finThisMonth.textContent = `${PurThisMonth} Crates`;
+  finThisYear.textContent = `${PurThisYear} Crates`;
+
+  finLastWeek.textContent = `${PurLastWeek} Crates`;
+  finLastMonth.textContent = `${PurLastMonth} Crates`;
+  finLastYear.textContent = `${PurLastYear} Crates`;
 }
 
 updatePurchasedCrates();
@@ -1875,7 +1898,7 @@ function CheckLowStock() {
     }
   });
 
-  console.log(lowDrinks);
+  // console.log(lowDrinks);
   // return lowDrinks; // Added return in case you use this data in your UI
   showLowStock();
 }
@@ -1921,7 +1944,7 @@ function CheckDrinks() {
     }
   });
 
-  console.log(`High:${highDrinksamt} Low:${lowDrinksamt} Out:${OutDrinksamt}`);
+  // console.log(`High:${highDrinksamt} Low:${lowDrinksamt} Out:${OutDrinksamt}`);
   drinksChart.data.datasets[0].data = [
     highDrinksamt,
     lowDrinksamt,
@@ -1970,7 +1993,7 @@ CheckDrinks();
 let RevenueChartData = {
   week: {
     labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    thisWeek: [20, 40, 20, 70, 80, 20, 10],  
+    thisWeek: [20, 40, 20, 70, 80, 20, 10],
     lastWeek: [10, 20, 10, 20, 10, 20, 10],
   },
 };
@@ -2009,12 +2032,23 @@ const revenueChart = new Chart(document.getElementById("revenueChart"), {
       x: {
         grid: { display: false },
         border: { display: false },
-        ticks: { display: true, color: colr("card-revenue-muted"), padding: 10 },
+        ticks: {
+          display: true,
+          color: colr("card-revenue-muted"),
+          padding: 10,
+        },
       },
       y: {
         grid: { color: colr("card-revenue-line") },
         border: { display: false },
-        ticks: {display: true,color: colr("card-revenue-muted"),padding: 10,callback: function (value) {return "₦" + value.toLocaleString(); }},
+        ticks: {
+          display: true,
+          color: colr("card-revenue-muted"),
+          padding: 10,
+          callback: function (value) {
+            return "₦" + value.toLocaleString();
+          },
+        },
       },
     },
     plugins: {
@@ -2034,7 +2068,6 @@ const revenueChart = new Chart(document.getElementById("revenueChart"), {
   },
 });
 
-
 // this function adds the purchase you've made to the purchase for that day
 function updateRevenueChart(amount) {
   // Get today's day
@@ -2045,13 +2078,12 @@ function updateRevenueChart(amount) {
 
   // Add the sales amount to today's revenue
   RevenueChartData.week.thisWeek[dayIndex] += Number(amount);
-  revenueChart.update()
+  revenueChart.update();
 }
 
-
 // this function resets the data for this week to zero and for last week to this week
-// When you create a function that happens every week add this function!!! 
-// IMPORTANT!!! 
+// When you create a function that happens every week add this function!!!
+// IMPORTANT!!!
 function resetWeeklyRevenue() {
   RevenueChartData.week.lastWeek = [...RevenueChartData.week.thisWeek];
   RevenueChartData.week.thisWeek = [0, 0, 0, 0, 0, 0, 0];
@@ -2059,18 +2091,16 @@ function resetWeeklyRevenue() {
   revenueChart.data.datasets[1].data = RevenueChartData.week.lastWeek;
   revenueChart.update();
 
-  return RevenueChartData.week.thisWeek
+  return RevenueChartData.week.thisWeek;
 }
 
-
 // ========================================================================================
-
 
 // --------------------------Sales chart---------------------------------------------------
 let SalesChartData = {
   week: {
     labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    thisWeek: [2, 1, 4, 3, 2.5, 2, 1],  
+    thisWeek: [2, 1, 4, 3, 2.5, 2, 1],
     lastWeek: [1, 3, 1, 2, 1, 2, 1],
   },
 };
@@ -2078,7 +2108,7 @@ let SalesChartData = {
 const SalesChart = new Chart(document.getElementById("salesChart"), {
   type: "line",
   data: {
-    labels: SalesChartData.week.labels,   
+    labels: SalesChartData.week.labels,
     datasets: [
       {
         label: "This week",
@@ -2106,12 +2136,23 @@ const SalesChart = new Chart(document.getElementById("salesChart"), {
       x: {
         grid: { display: false },
         border: { display: false },
-        ticks: { display: true, color: colr("card-revenue-muted"), padding: 10 },
+        ticks: {
+          display: true,
+          color: colr("card-revenue-muted"),
+          padding: 10,
+        },
       },
       y: {
         grid: { color: colr("card-revenue-line") },
         border: { display: false },
-        ticks: {display: true,color: colr("card-revenue-muted"),padding: 10,callback: function (value) {return value + " Crates" }},
+        ticks: {
+          display: true,
+          color: colr("card-revenue-muted"),
+          padding: 10,
+          callback: function (value) {
+            return value + " Crates";
+          },
+        },
       },
     },
     plugins: {
@@ -2131,7 +2172,6 @@ const SalesChart = new Chart(document.getElementById("salesChart"), {
   },
 });
 
-
 function updateSalesChart(amount) {
   // Get today's day
   const today = new Date().getDay();
@@ -2144,7 +2184,6 @@ function updateSalesChart(amount) {
   SalesChart.update();
 }
 
-
 function resetWeeklySales() {
   SalesChartData.week.lastWeek = [...SalesChartData.week.thisWeek];
   SalesChartData.week.thisWeek = [0, 0, 0, 0, 0, 0, 0];
@@ -2152,7 +2191,7 @@ function resetWeeklySales() {
   SalesChart.data.datasets[1].data = SalesChartData.week.lastWeek;
   SalesChart.update();
 
-  return SalesChartData.week.thisWeek
+  return SalesChartData.week.thisWeek;
 }
 
 // ========================================================================================
@@ -2161,7 +2200,7 @@ function resetWeeklySales() {
 let OrdersChartData = {
   week: {
     labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
-    thisWeek: [10, 5, 3, 2, 0, 0, 0,]
+    thisWeek: [10, 5, 3, 2, 0, 0, 0],
   },
 };
 
@@ -2190,12 +2229,16 @@ const ordersPageChart = new Chart(
         x: {
           grid: { display: false },
           border: { display: false },
-          ticks: { display: true, color: colr("card-orders-text"), padding: 10 },
+          ticks: {
+            display: true,
+            color: colr("card-orders-text"),
+            padding: 10,
+          },
         },
         y: {
           grid: { color: colr("card-revenue-line") },
-          border: { display: true, color: colr("card-revenue-line")},
-          ticks: { display: false},
+          border: { display: true, color: colr("card-revenue-line") },
+          ticks: { display: false },
         },
       },
       plugins: {
@@ -2205,13 +2248,17 @@ const ordersPageChart = new Chart(
           },
         },
         legend: {
-           labels: { usePointStyle: true, pointStyle: "line", padding: 10, color: colr("card-orders-text")},
+          labels: {
+            usePointStyle: true,
+            pointStyle: "line",
+            padding: 10,
+            color: colr("card-orders-text"),
+          },
         },
       },
     },
   },
 );
-
 
 function updateOrdersChart(amount) {
   // Get today's day
@@ -2225,15 +2272,13 @@ function updateOrdersChart(amount) {
   ordersPageChart.update();
 }
 
-
 function resetWeeklyOrders() {
   OrdersChartData.week.thisWeek = [0, 0, 0, 0, 0, 0, 0];
   ordersPageChart.data.datasets[0].data = OrdersChartData.week.thisWeek;
   ordersPageChart.update();
 
-  return OrdersChartData.week.thisWeek
+  return OrdersChartData.week.thisWeek;
 }
-
 
 // ========================================================================================
 
@@ -2241,32 +2286,37 @@ function resetWeeklyOrders() {
 let notes = [
   {
     id: "note-0001",
-    message: "I was just thinking about you the other day and realized it has been way too long since we last properly caught up. Life seems to move at double speed lately, and between work, daily routines, and everything else going on, weeks can easily slip by before we even notice. I wanted to drop a quick note just to say hello and see how you have been doing. On my end, things have been busy in a good way. I have been trying to find a better balance between staying on top of my responsibilities and making time to actually relax and recharge. Lately, I have been getting back into a few old hobbies and trying to spend a bit more time outdoors whenever the weather cooperates. It has definitely helped keep things feeling fresh and grounded",
-    timeInfo: "30-12-2026, 11:23:17"
+    message:
+      "I was just thinking about you the other day and realized it has been way too long since we last properly caught up. Life seems to move at double speed lately, and between work, daily routines, and everything else going on, weeks can easily slip by before we even notice. I wanted to drop a quick note just to say hello and see how you have been doing. On my end, things have been busy in a good way. I have been trying to find a better balance between staying on top of my responsibilities and making time to actually relax and recharge. Lately, I have been getting back into a few old hobbies and trying to spend a bit more time outdoors whenever the weather cooperates. It has definitely helped keep things feeling fresh and grounded",
+    timeInfo: "30-12-2026, 11:23:17",
   },
   {
     id: "note-0002",
-    message: "More importantly, I would love to hear what is new in your world. How have things been going with your family, your projects, and everything else you have been working toward? If your schedule is not completely packed over the next couple of weeks, we should definitely plan a time to grab coffee, share a meal, or just hop on a long phone call to catch up properly. No rush at all—just reply whenever you find a quiet moment in your day.",
-    timeInfo: "30-12-2026, 11:23:17"
+    message:
+      "More importantly, I would love to hear what is new in your world. How have things been going with your family, your projects, and everything else you have been working toward? If your schedule is not completely packed over the next couple of weeks, we should definitely plan a time to grab coffee, share a meal, or just hop on a long phone call to catch up properly. No rush at all—just reply whenever you find a quiet moment in your day.",
+    timeInfo: "30-12-2026, 11:23:17",
   },
   {
     id: "note-0003",
-    message: "Over the past week, our team has finalized the initial planning stages and mapped out the key milestones we need to hit before the end of the quarter. Everything is moving along smoothly, and we are excited about the direction things are taking. However, before we move into the next phase of development, we want to make sure our timeline aligns with your priorities and that we have not overlooked any critical details on your end.",
-    timeInfo: "30-12-2026, 11:23:17"
+    message:
+      "Over the past week, our team has finalized the initial planning stages and mapped out the key milestones we need to hit before the end of the quarter. Everything is moving along smoothly, and we are excited about the direction things are taking. However, before we move into the next phase of development, we want to make sure our timeline aligns with your priorities and that we have not overlooked any critical details on your end.",
+    timeInfo: "30-12-2026, 11:23:17",
   },
   {
     id: "note-0004",
-    message: "Whenever you have a free moment, could you take a look at the latest outline I sent over earlier? We would really value your perspective on the proposed schedule and any adjustments you think might help streamline the workflow. If it is easier to talk things through live, I am completely open to jumping on a quick fifteen-minute call later this week. Just let me know what times work best for your calendar, and I will gladly send over an invite.",
-    timeInfo: "30-12-2026, 11:23:17"
+    message:
+      "Whenever you have a free moment, could you take a look at the latest outline I sent over earlier? We would really value your perspective on the proposed schedule and any adjustments you think might help streamline the workflow. If it is easier to talk things through live, I am completely open to jumping on a quick fifteen-minute call later this week. Just let me know what times work best for your calendar, and I will gladly send over an invite.",
+    timeInfo: "30-12-2026, 11:23:17",
   },
-]
+];
 
+function showNoteinNotesCnt() {
+  let notesCnt = document.getElementById("cnt-nts");
 
-function showNoteinNotesCnt(){
-  let notesCnt = document.getElementById("cnt-nts")
-
-  notesCnt.innerHTML = notes.map((n) => 
-  `
+  notesCnt.innerHTML = notes
+    .map(
+      (n) =>
+        `
   <div class="notes-content-cnt">
                         <div class="ni">
                             <span>${n.id}</span>
@@ -2277,72 +2327,75 @@ function showNoteinNotesCnt(){
                             <span>${n.timeInfo}</span>
                         </div>
                     </div>
-  `).join("")
+  `,
+    )
+    .join("");
 }
 
-function addNewNote(){
-  let messageInput = document.getElementById("add-note-ta").value
-  let id = "note-" +String(notes.length).padStart(4, 0)
+function addNewNote() {
+  let messageInput = document.getElementById("add-note-ta").value;
+  let id = "note-" + String(notes.length).padStart(4, 0);
   const now = new Date();
-  const pad = (num) => String(num).padStart(2, '0');
+  const pad = (num) => String(num).padStart(2, "0");
   const currentTime = `${pad(now.getDate())}-${pad(now.getMonth() + 1)}-${now.getFullYear()}, ${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
 
-
-  if(!messageInput){
-    alert("fill all fields!")
+  if (!messageInput) {
+    alert("fill all fields!");
     return;
   }
 
   notes.push({
     id: id,
     message: messageInput,
-    timeInfo: currentTime
-  })
+    timeInfo: currentTime,
+  });
 
-  alert("Note added.")
+  alert("Note added.");
 
-  let mInput = document.getElementById("add-note-ta")
+  let mInput = document.getElementById("add-note-ta");
   mInput.value = " ";
 
-  showNoteinDashboardCnt()
-  showNoteinNotesCnt()
+  showNoteinDashboardCnt();
+  showNoteinNotesCnt();
 }
 
-function cancelNote(){
-  let mInput = document.getElementById("add-note-ta")
+function cancelNote() {
+  let mInput = document.getElementById("add-note-ta");
   mInput.value = " ";
-
 }
 
 function showNoteinDashboardCnt() {
-  let notesCnt = document.getElementById("notes-container")
+  let notesCnt = document.getElementById("notes-container");
 
-  notesCnt.innerHTML = notes.map((n) => 
-  `
+  notesCnt.innerHTML = notes
+    .map(
+      (n) =>
+        `
           <div class="notes-list">
                             <span>${n.timeInfo}</span>
                             <p>${n.message}</p>
                         </div>
-  `).join("")
+  `,
+    )
+    .join("");
 }
 
-showNoteinNotesCnt()
-showNoteinDashboardCnt()
+showNoteinNotesCnt();
+showNoteinDashboardCnt();
 
-function deleteNote(id){
+function deleteNote(id) {
   notes = notes.filter((n) => {
-    return n.id !== id
+    return n.id !== id;
   });
 
-  alert(`Deleted note ${id}`)
-  showNoteinNotesCnt()
-  showNoteinDashboardCnt()
+  alert(`Deleted note ${id}`);
+  showNoteinNotesCnt();
+  showNoteinDashboardCnt();
 }
 //==================================================================
 
-
 // THIS IS THE CHECK NEW WEEK FUNCTION, THAT RUNS ONCE EVERY WEEK
-// ONCE YOU ADD EBRYTING THAT NEEDS TO BE ADDED, REMOVE THIS LINE 
+// ONCE YOU ADD EBRYTING THAT NEEDS TO BE ADDED, REMOVE THIS LINE
 // Checks if a new week has started and resets the weekly revenue chart data once per week.
 function getCurrentWeek() {
   const date = new Date();
@@ -2355,7 +2408,6 @@ function getCurrentWeek() {
 
   return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
 }
-
 
 function checkForNewWeek() {
   const currentWeek = getCurrentWeek();
@@ -2370,37 +2422,36 @@ function checkForNewWeek() {
   if (lastResetWeek !== currentWeek) {
     // Functions to execute on a new week
     resetWeeklyRevenue();
-    resetWeeklySales()
-    resetWeeklyOrders()
+    resetWeeklySales();
+    resetWeeklyOrders();
     //reseting the orders count for the week
-    OrdersCount.lastWeek[0] = OrdersCount.thisWeek[0]
-    OrdersCount.thisWeek[0] = 0
-    UpdateOrdersCount()
+    OrdersCount.lastWeek[0] = OrdersCount.thisWeek[0];
+    OrdersCount.thisWeek[0] = 0;
+    UpdateOrdersCount();
     //reseting the sales count for the week
-    SalesCount.lastWeek[0] = SalesCount.thisWeek[0]
-    SalesCount.thisWeek[0] = 0
-    updateSalesCrates()
+    SalesCount.lastWeek[0] = SalesCount.thisWeek[0];
+    SalesCount.thisWeek[0] = 0;
+    updateSalesCrates();
     //reseting the purchase count for the week
-    PurchasesCount.lastWeek[0] = PurchasesCount.thisWeek[0]
-    PurchasesCount.thisWeek[0] = 0
-    updatePurchasedCrates()
+    PurchasesCount.lastWeek[0] = PurchasesCount.thisWeek[0];
+    PurchasesCount.thisWeek[0] = 0;
+    updatePurchasedCrates();
     //reseting the Revenue count for the week
-    RevenueCount.lastWeek[0] = RevenueCount.thisWeek[0]
-    RevenueCount.thisWeek[0] = 0
-    totalEarning()
+    RevenueCount.lastWeek[0] = RevenueCount.thisWeek[0];
+    RevenueCount.thisWeek[0] = 0;
+    totalEarning();
     //reseting the Profits count for the week
-    ProfitCount.lastWeek[0] = ProfitCount.thisWeek[0]
-    ProfitCount.thisWeek[0] = 0
-    UpdateProfits()
-    alert("New Week!!")
-
+    ProfitCount.lastWeek[0] = ProfitCount.thisWeek[0];
+    ProfitCount.thisWeek[0] = 0;
+    UpdateProfits();
+    alert("New Week!!");
 
     // Remember that this week's reset has happened
     localStorage.setItem("revenueLastResetWeek", currentWeek);
   }
 }
 
-checkForNewWeek()
+checkForNewWeek();
 
 function checkForNewDay() {
   const date = new Date();
@@ -2417,35 +2468,34 @@ function checkForNewDay() {
   if (lastResetDay !== currentDay) {
     // Functions to execute on a new day
     //resetting the date in the Dashboard
-    displayDateinDashboard()
+    displayDateinDashboard();
     //reseting the orders count for the day
-    OrdersCount.yesterday[0] = OrdersCount.today[0]
-    OrdersCount.today[0] = 0
-    UpdateOrdersCount()
+    OrdersCount.yesterday[0] = OrdersCount.today[0];
+    OrdersCount.today[0] = 0;
+    UpdateOrdersCount();
     //reseting the sales count for the day
-    SalesCount.yesterday[0] = SalesCount.today[0]
-    SalesCount.today[0] = 0
-    updateSalesCrates()
+    SalesCount.yesterday[0] = SalesCount.today[0];
+    SalesCount.today[0] = 0;
+    updateSalesCrates();
     //reseting the purchases count for the day
-    PurchasesCount.yesterday[0] = PurchasesCount.today[0]
-    PurchasesCount.today[0] = 0
-    updatePurchasedCrates()
+    PurchasesCount.yesterday[0] = PurchasesCount.today[0];
+    PurchasesCount.today[0] = 0;
+    updatePurchasedCrates();
     //reseting the revenue count for the day
-    RevenueCount.yesterday[0] = RevenueCount.today[0]
-    RevenueCount.today[0] = 0
-    totalEarning()
+    RevenueCount.yesterday[0] = RevenueCount.today[0];
+    RevenueCount.today[0] = 0;
+    totalEarning();
     //reseting the profit count for the day
-    ProfitCount.yesterday[0] = ProfitCount.today[0]
-    ProfitCount.today[0] = 0
-    UpdateProfits()
-    alert("New Day!!")
+    ProfitCount.yesterday[0] = ProfitCount.today[0];
+    ProfitCount.today[0] = 0;
+    UpdateProfits();
+    alert("New Day!!");
 
     localStorage.setItem("lastResetDay", currentDay);
   }
 }
 
-checkForNewDay()
-
+checkForNewDay();
 
 function checkForNewMonth() {
   const date = new Date();
@@ -2460,38 +2510,37 @@ function checkForNewMonth() {
   }
 
   if (lastResetMonth !== currentMonth) {
-
     // Functions to execute on a new month
     //reseting the orders count for the month
-    OrdersCount.lastMonth[0] = OrdersCount.thisMonth[0]
-    OrdersCount.thisMonth[0] = 0
-    UpdateOrdersCount()
+    OrdersCount.lastMonth[0] = OrdersCount.thisMonth[0];
+    OrdersCount.thisMonth[0] = 0;
+    UpdateOrdersCount();
     //reseting the sales count for the month
-    SalesCount.lastMonth[0] = SalesCount.thisMonth[0]
-    SalesCount.thisMonth[0] = 0
-    updateSalesCrates()
+    SalesCount.lastMonth[0] = SalesCount.thisMonth[0];
+    SalesCount.thisMonth[0] = 0;
+    updateSalesCrates();
     //reseting the orders count for the month
-    PurchasesCount.lastMonth[0] = PurchasesCount.thisMonth[0]
-    PurchasesCount.thisMonth[0] = 0
-    updatePurchasedCrates()
+    PurchasesCount.lastMonth[0] = PurchasesCount.thisMonth[0];
+    PurchasesCount.thisMonth[0] = 0;
+    updatePurchasedCrates();
     //reseting the orders count for the month
-    RevenueCount.lastMonth[0] = RevenueCount.thisMonth[0]
-    RevenueCount.thisMonth[0] = 0
-    totalEarning()
+    RevenueCount.lastMonth[0] = RevenueCount.thisMonth[0];
+    RevenueCount.thisMonth[0] = 0;
+    totalEarning();
     //reseting the orders count for the month
-    ProfitCount.lastMonth[0] = ProfitCount.thisMonth[0]
-    ProfitCount.thisMonth[0] = 0
-    UpdateProfits()
+    ProfitCount.lastMonth[0] = ProfitCount.thisMonth[0];
+    ProfitCount.thisMonth[0] = 0;
+    UpdateProfits();
     //Resetting the customers count for the month
     CustomersCount.month[0] = 0;
-    CustomersMontlyCount()
-    alert("New month!!")
+    CustomersMontlyCount();
+    alert("New month!!");
 
     localStorage.setItem("lastResetMonth", currentMonth);
   }
 }
 
-checkForNewMonth()
+checkForNewMonth();
 
 function checkForNewSixMonths() {
   const date = new Date();
@@ -2506,9 +2555,7 @@ function checkForNewSixMonths() {
   }
 
   if (lastResetPeriod !== currentPeriod) {
-
     // Functions to execute every six months
-
 
     localStorage.setItem("lastResetSixMonths", currentPeriod);
   }
@@ -2527,34 +2574,33 @@ function checkForNewYear() {
   }
 
   if (lastResetYear !== currentYear) {
-
     // Functions to execute on a new year
     //reseting the orders count for the year
-    OrdersCount.lastYear[0] = OrdersCount.thisyear[0]
-    OrdersCount.thisyear[0] = 0
-    UpdateOrdersCount()
+    OrdersCount.lastYear[0] = OrdersCount.thisyear[0];
+    OrdersCount.thisyear[0] = 0;
+    UpdateOrdersCount();
     //reseting the orders count for the year
-    SalesCount.lastYear[0] = SalesCount.thisyear[0]
-    SalesCount.thisyear[0] = 0
-    updateSalesCrates()
+    SalesCount.lastYear[0] = SalesCount.thisyear[0];
+    SalesCount.thisyear[0] = 0;
+    updateSalesCrates();
     //reseting the orders count for the year
-    PurchasesCount.lastYear[0] = PurchasesCount.thisyear[0]
-    PurchasesCount.thisyear[0] = 0
-    updatePurchasedCrates()
+    PurchasesCount.lastYear[0] = PurchasesCount.thisyear[0];
+    PurchasesCount.thisyear[0] = 0;
+    updatePurchasedCrates();
     //reseting the orders count for the year
-    RevenueCount.lastYear[0] = RevenueCount.thisyear[0]
-    RevenueCount.thisyear[0] = 0
-    totalEarning()
+    RevenueCount.lastYear[0] = RevenueCount.thisyear[0];
+    RevenueCount.thisyear[0] = 0;
+    totalEarning();
     //reseting the orders count for the year
-    ProfitCount.lastYear[0] = ProfitCount.thisyear[0]
-    ProfitCount.thisyear[0] = 0
-    UpdateProfits()
-    alert("New Year!!")
+    ProfitCount.lastYear[0] = ProfitCount.thisyear[0];
+    ProfitCount.thisyear[0] = 0;
+    UpdateProfits();
+    alert("New Year!!");
 
     localStorage.setItem("lastResetYear", currentYear);
   }
 }
-checkForNewYear()
+checkForNewYear();
 // OPTIONAL, but still under CONSIDERATION!
 // function checkAllDatePeriods() {
 //   checkForNewDay();
@@ -2563,12 +2609,6 @@ checkForNewYear()
 //   checkForNewSixMonths();
 //   checkForNewYear();
 // }
-
-
-
-
-
-
 
 // Fix the updateEarnings fuction
 // For now it calculates the total amount in the order data, so if you create and order for an entire year, it'll be showing the total you've made over the year
@@ -2588,33 +2628,31 @@ let UserData = [
   },
   {
     name: "Juilet",
-    pasword: "j"
+    pasword: "j",
   },
   {
     name: "Victor",
-    pasword: "v"
+    pasword: "v",
   },
   {
     name: "Stephen",
-    pasword: "s"
+    pasword: "s",
   },
   {
     name: "Emmanuella",
-    pasword: "e"
+    pasword: "e",
   },
   {
     name: "Faith",
-    pasword: "g"
+    pasword: "g",
   },
   {
     name: "Williams",
-    pasword: "w"
+    pasword: "w",
   },
-
- 
 ];
 
-console.log(isLoggedin);
+// console.log(isLoggedin);
 let nm;
 manageAccountForm.addEventListener("submit", (e) => {
   e.preventDefault();
@@ -2623,22 +2661,22 @@ manageAccountForm.addEventListener("submit", (e) => {
   const passwordEntry = document.getElementById("SignInInputPassword").value;
   const message = document.getElementById("signInMessage");
   //=========
-  let findName = UserData.find((u) => u.name === nameEntry)
-  if(!findName){
+  let findName = UserData.find((u) => u.name === nameEntry);
+  if (!findName) {
     message.textContent = `${nameEntry} is not a User`;
     message.style.color = "red";
     manageAccountForm.reset();
     return;
   }
 
-  if(findName.pasword != passwordEntry){
+  if (findName.pasword != passwordEntry) {
     message.textContent = `Incorrect password!`;
     message.style.color = "red";
     manageAccountForm.reset();
     return;
   }
 
-  if(findName.pasword === passwordEntry){
+  if (findName.pasword === passwordEntry) {
     message.textContent = `Signed in Successfully as ${nameEntry}`;
     message.style.color = "green";
     nm = String(findName.name);
@@ -2652,7 +2690,7 @@ manageAccountForm.addEventListener("submit", (e) => {
     UsernamendRole();
   }
 
-  //==========  
+  //==========
 });
 
 function logOut() {
@@ -2663,7 +2701,9 @@ function logOut() {
 }
 
 const usernametext = document.getElementById("usrnm");
-const UsernameTextinDashboard = document.getElementById("user-name-text-dashboard");
+const UsernameTextinDashboard = document.getElementById(
+  "user-name-text-dashboard",
+);
 const usernameRole = document.getElementById("usrle");
 const purCnt = document.getElementById("purchase-orders-content");
 const finCnt = document.getElementById("finance-content");
@@ -2685,7 +2725,7 @@ function UsernamendRole() {
     PurchaseList(); //Also this code
   } else {
     usernametext.textContent = "Guest";
-    UsernameTextinDashboard.textContent = "Guest"
+    UsernameTextinDashboard.textContent = "Guest";
     usernameRole.textContent = "guest";
     finCnt.innerHTML = `<h2>Login to view this page</h2>`;
     purCnt.innerHTML = `<h2>Login to view this page</h2>`;

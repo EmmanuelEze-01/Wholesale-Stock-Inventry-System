@@ -15196,6 +15196,13 @@ select option {
     display: none !important;
 }
 
+/* Disable animations during PDF generation */
+.pdf-mode,
+.pdf-mode * {
+  transition: none !important;
+  animation: none !important;
+}
+
 /* ============================================= */
 
 /* Price  */

@@ -55,7 +55,7 @@ function setTheme(e) {
   localStorage.setItem("theme", e);
   let Theme = localStorage.getItem("theme");
   document.body.className = Theme;
-  console.log(e);
+  // console.log(e);
 }
 
 let theme = localStorage.getItem("theme");
